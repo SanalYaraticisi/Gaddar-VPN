@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A counter on its own ('card-2' in StatsPanel.js). -->
+<drawable xmlns:android="http://schemas.android.com/apk/res/android"
+    class="com.gaddar.app.CardDrawable"
+    android:radius="14dp" />

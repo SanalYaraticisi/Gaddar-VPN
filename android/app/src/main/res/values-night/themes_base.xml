@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The framework theme under Theme.Gaddar: dark here. -->
+    <style name="GaddarBase" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+    <style name="GaddarDialogBase" parent="android:Theme.Material.Dialog.Alert" />
+</resources>

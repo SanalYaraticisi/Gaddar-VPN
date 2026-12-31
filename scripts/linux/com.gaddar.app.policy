@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<!-- Written by scripts/gen-polkit.js from locales/*.json: change those. -->
+<policyconfig>
+  <vendor>Gaddar</vendor>
+  <vendor_url>https://github.com/SanalYaraticisi/Gaddar-VPN</vendor_url>
+  <icon_name>gaddar</icon_name>
+  <action id="com.gaddar.app.advanced">
+    <description>Turn on Gaddar VPN's Advanced mode</description>
+    <description xml:lang="am">የGaddar VPNን የላቀ ሁነታ ማብራት</description>
+    <description xml:lang="ar">تشغيل الوضع المتقدم في Gaddar VPN</description>
+    <description xml:lang="az">Gaddar VPN-in Təkmil rejimini aç</description>
+    <description xml:lang="be">Уключыць пашыраны рэжым Gaddar VPN</description>
+    <description xml:lang="bn">Gaddar VPN-এর উন্নত মোড চালু করুন</description>
+    <description xml:lang="de">Den Erweiterten Modus von Gaddar VPN einschalten</description>
+    <description xml:lang="es">Activar el Modo Avanzado de Gaddar VPN</description>
+    <description xml:lang="fa">روشن کردن حالت پیشرفتهٔ Gaddar VPN</description>
+    <description xml:lang="fr">Activer le mode Avancé de Gaddar VPN</description>
+    <description xml:lang="he">הפעלת המצב המתקדם של Gaddar VPN</description>
+    <description xml:lang="hi">Gaddar VPN का उन्नत मोड चालू करें</description>
+    <description xml:lang="id">Aktifkan Mode Lanjutan Gaddar VPN</description>
+    <description xml:lang="ja">Gaddar VPN の高度なモードをオンにする</description>
+    <description xml:lang="kk">Gaddar VPN-дің кеңейтілген режимін қосу</description>
+    <description xml:lang="ku">Moda pêşketî ya Gaddar VPN veke</description>
+    <description xml:lang="ky">Gaddar VPN'дин кеңейтилген режимин күйгүзүү</description>
+    <description xml:lang="ms">Hidupkan Mod Lanjutan Gaddar VPN</description>
+    <description xml:lang="my">Gaddar VPN ၏ အဆင့်မြင့်မုဒ်ကို ဖွင့်ရန်</description>
+    <description xml:lang="ps">د Gaddar VPN پرمختللی حالت روښانه کړئ</description>
+    <description xml:lang="pt">Ativar o Modo Avançado do Gaddar VPN</description>
+    <description xml:lang="ru">Включить расширенный режим Gaddar VPN</description>
+    <description xml:lang="tg">Фаъол кардани реҷаи пешрафтаи Gaddar VPN</description>
+    <description xml:lang="th">เปิดโหมดขั้นสูงของ Gaddar VPN</description>
+    <description xml:lang="tk">Gaddar VPN-iň Giňişleýin tertibini açyň</description>
+    <description xml:lang="tr">Gaddar VPN'in Gelişmiş modunu aç</description>
+    <description xml:lang="uk">Увімкнути розширений режим Gaddar VPN</description>
+    <description xml:lang="ur">Gaddar VPN کا ایڈوانسڈ موڈ آن کریں</description>
+    <description xml:lang="uz">Gaddar VPNning kengaytirilgan rejimini yoqish</description>
+    <description xml:lang="vi">Bật Chế độ nâng cao của Gaddar VPN</description>
+    <description xml:lang="zh">开启 Gaddar VPN 的高级模式</description>
+    <message>Gaddar VPN needs administrator permission to turn on Advanced mode.</message>
+    <message xml:lang="am">Gaddar VPN የላቀ ሁነታን ለማብራት የአስተዳዳሪ ፈቃድ ይፈልጋል።</message>
+    <message xml:lang="ar">يحتاج Gaddar VPN إلى إذن المسؤول لتشغيل الوضع المتقدم.</message>
+    <message xml:lang="az">Gaddar VPN-ə Təkmil rejimi açmaq üçün administrator icazəsi lazımdır.</message>
+    <message xml:lang="be">Gaddar VPN патрэбны дазвол адміністратара, каб уключыць пашыраны рэжым.</message>
+    <message xml:lang="bn">উন্নত মোড চালু করতে Gaddar VPN-এর অ্যাডমিনিস্ট্রেটরের অনুমতি প্রয়োজন।</message>
+    <message xml:lang="de">Gaddar VPN braucht Administratorrechte, um den Erweiterten Modus einzuschalten.</message>
+    <message xml:lang="es">Gaddar VPN necesita permiso de administrador para activar el Modo Avanzado.</message>
+    <message xml:lang="fa">Gaddar VPN برای روشن کردن حالت پیشرفته به اجازهٔ مدیر سیستم نیاز دارد.</message>
+    <message xml:lang="fr">Gaddar VPN a besoin de l’autorisation d’un administrateur pour activer le mode Avancé.</message>
+    <message xml:lang="he">Gaddar VPN צריך הרשאת מנהל מערכת כדי להפעיל את המצב המתקדם.</message>
+    <message xml:lang="hi">उन्नत मोड चालू करने के लिए Gaddar VPN को व्यवस्थापक की अनुमति चाहिए।</message>
+    <message xml:lang="id">Gaddar VPN memerlukan izin administrator untuk mengaktifkan Mode Lanjutan.</message>
+    <message xml:lang="ja">高度なモードをオンにするには、Gaddar VPN に管理者の許可が必要です。</message>
+    <message xml:lang="kk">Кеңейтілген режимді қосу үшін Gaddar VPN-ге әкімші рұқсаты қажет.</message>
+    <message xml:lang="ku">Gaddar VPN ji bo vekirina moda pêşketî destûra rêveberê pêwîst dike.</message>
+    <message xml:lang="ky">Кеңейтилген режимди күйгүзүү үчүн Gaddar VPN'ге администратордун уруксаты керек.</message>
+    <message xml:lang="ms">Gaddar VPN memerlukan kebenaran pentadbir untuk menghidupkan Mod Lanjutan.</message>
+    <message xml:lang="my">အဆင့်မြင့်မုဒ်ကို ဖွင့်ရန် Gaddar VPN သည် စီမံခန့်ခွဲသူ၏ ခွင့်ပြုချက် လိုအပ်သည်။</message>
+    <message xml:lang="ps">Gaddar VPN د پرمختللي حالت د روښانه کولو لپاره د مدیر اجازې ته اړتیا لري.</message>
+    <message xml:lang="pt">O Gaddar VPN precisa de permissão de administrador para ativar o Modo Avançado.</message>
+    <message xml:lang="ru">Gaddar VPN нужно разрешение администратора, чтобы включить расширенный режим.</message>
+    <message xml:lang="tg">Gaddar VPN барои фаъол кардани реҷаи пешрафта иҷозати маъмурро лозим дорад.</message>
+    <message xml:lang="th">Gaddar VPN ต้องได้รับสิทธิ์ผู้ดูแลระบบเพื่อเปิดโหมดขั้นสูง</message>
+    <message xml:lang="tk">Giňişleýin tertibi açmak üçin Gaddar VPN-e administratoryň rugsady gerek.</message>
+    <message xml:lang="tr">Gaddar VPN'in Gelişmiş modu açabilmesi için yönetici izni gerekiyor.</message>
+    <message xml:lang="uk">Gaddar VPN потрібен дозвіл адміністратора, щоб увімкнути розширений режим.</message>
+    <message xml:lang="ur">ایڈوانسڈ موڈ آن کرنے کے لیے Gaddar VPN کو ایڈمنسٹریٹر کی اجازت درکار ہے۔</message>
+    <message xml:lang="uz">Kengaytirilgan rejimni yoqish uchun Gaddar VPNga administrator ruxsati kerak.</message>
+    <message xml:lang="vi">Gaddar VPN cần quyền quản trị viên để bật Chế độ nâng cao.</message>
+    <message xml:lang="zh">Gaddar VPN 需要管理员权限才能开启高级模式。</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/opt/Gaddar/resources/app.asar.unpacked/electron/tools/core/linux-x64/gaddar-core-adv</annotate>
+  </action>
+  <action id="com.gaddar.app.advanced-arm64">
+    <description>Turn on Gaddar VPN's Advanced mode</description>
+    <description xml:lang="am">የGaddar VPNን የላቀ ሁነታ ማብራት</description>
+    <description xml:lang="ar">تشغيل الوضع المتقدم في Gaddar VPN</description>
+    <description xml:lang="az">Gaddar VPN-in Təkmil rejimini aç</description>
+    <description xml:lang="be">Уключыць пашыраны рэжым Gaddar VPN</description>
+    <description xml:lang="bn">Gaddar VPN-এর উন্নত মোড চালু করুন</description>
+    <description xml:lang="de">Den Erweiterten Modus von Gaddar VPN einschalten</description>
+    <description xml:lang="es">Activar el Modo Avanzado de Gaddar VPN</description>
+    <description xml:lang="fa">روشن کردن حالت پیشرفتهٔ Gaddar VPN</description>
+    <description xml:lang="fr">Activer le mode Avancé de Gaddar VPN</description>
+    <description xml:lang="he">הפעלת המצב המתקדם של Gaddar VPN</description>
+    <description xml:lang="hi">Gaddar VPN का उन्नत मोड चालू करें</description>
+    <description xml:lang="id">Aktifkan Mode Lanjutan Gaddar VPN</description>
+    <description xml:lang="ja">Gaddar VPN の高度なモードをオンにする</description>
+    <description xml:lang="kk">Gaddar VPN-дің кеңейтілген режимін қосу</description>
+    <description xml:lang="ku">Moda pêşketî ya Gaddar VPN veke</description>
+    <description xml:lang="ky">Gaddar VPN'дин кеңейтилген режимин күйгүзүү</description>
+    <description xml:lang="ms">Hidupkan Mod Lanjutan Gaddar VPN</description>
+    <description xml:lang="my">Gaddar VPN ၏ အဆင့်မြင့်မုဒ်ကို ဖွင့်ရန်</description>
+    <description xml:lang="ps">د Gaddar VPN پرمختللی حالت روښانه کړئ</description>
+    <description xml:lang="pt">Ativar o Modo Avançado do Gaddar VPN</description>
+    <description xml:lang="ru">Включить расширенный режим Gaddar VPN</description>
+    <description xml:lang="tg">Фаъол кардани реҷаи пешрафтаи Gaddar VPN</description>
+    <description xml:lang="th">เปิดโหมดขั้นสูงของ Gaddar VPN</description>
+    <description xml:lang="tk">Gaddar VPN-iň Giňişleýin tertibini açyň</description>
+    <description xml:lang="tr">Gaddar VPN'in Gelişmiş modunu aç</description>
+    <description xml:lang="uk">Увімкнути розширений режим Gaddar VPN</description>
+    <description xml:lang="ur">Gaddar VPN کا ایڈوانسڈ موڈ آن کریں</description>
+    <description xml:lang="uz">Gaddar VPNning kengaytirilgan rejimini yoqish</description>
+    <description xml:lang="vi">Bật Chế độ nâng cao của Gaddar VPN</description>
+    <description xml:lang="zh">开启 Gaddar VPN 的高级模式</description>
+    <message>Gaddar VPN needs administrator permission to turn on Advanced mode.</message>
+    <message xml:lang="am">Gaddar VPN የላቀ ሁነታን ለማብራት የአስተዳዳሪ ፈቃድ ይፈልጋል።</message>
+    <message xml:lang="ar">يحتاج Gaddar VPN إلى إذن المسؤول لتشغيل الوضع المتقدم.</message>
+    <message xml:lang="az">Gaddar VPN-ə Təkmil rejimi açmaq üçün administrator icazəsi lazımdır.</message>
+    <message xml:lang="be">Gaddar VPN патрэбны дазвол адміністратара, каб уключыць пашыраны рэжым.</message>
+    <message xml:lang="bn">উন্নত মোড চালু করতে Gaddar VPN-এর অ্যাডমিনিস্ট্রেটরের অনুমতি প্রয়োজন।</message>
+    <message xml:lang="de">Gaddar VPN braucht Administratorrechte, um den Erweiterten Modus einzuschalten.</message>
+    <message xml:lang="es">Gaddar VPN necesita permiso de administrador para activar el Modo Avanzado.</message>
+    <message xml:lang="fa">Gaddar VPN برای روشن کردن حالت پیشرفته به اجازهٔ مدیر سیستم نیاز دارد.</message>
+    <message xml:lang="fr">Gaddar VPN a besoin de l’autorisation d’un administrateur pour activer le mode Avancé.</message>
+    <message xml:lang="he">Gaddar VPN צריך הרשאת מנהל מערכת כדי להפעיל את המצב המתקדם.</message>
+    <message xml:lang="hi">उन्नत मोड चालू करने के लिए Gaddar VPN को व्यवस्थापक की अनुमति चाहिए।</message>
+    <message xml:lang="id">Gaddar VPN memerlukan izin administrator untuk mengaktifkan Mode Lanjutan.</message>
+    <message xml:lang="ja">高度なモードをオンにするには、Gaddar VPN に管理者の許可が必要です。</message>
+    <message xml:lang="kk">Кеңейтілген режимді қосу үшін Gaddar VPN-ге әкімші рұқсаты қажет.</message>
+    <message xml:lang="ku">Gaddar VPN ji bo vekirina moda pêşketî destûra rêveberê pêwîst dike.</message>
+    <message xml:lang="ky">Кеңейтилген режимди күйгүзүү үчүн Gaddar VPN'ге администратордун уруксаты керек.</message>
+    <message xml:lang="ms">Gaddar VPN memerlukan kebenaran pentadbir untuk menghidupkan Mod Lanjutan.</message>
+    <message xml:lang="my">အဆင့်မြင့်မုဒ်ကို ဖွင့်ရန် Gaddar VPN သည် စီမံခန့်ခွဲသူ၏ ခွင့်ပြုချက် လိုအပ်သည်။</message>
+    <message xml:lang="ps">Gaddar VPN د پرمختللي حالت د روښانه کولو لپاره د مدیر اجازې ته اړتیا لري.</message>
+    <message xml:lang="pt">O Gaddar VPN precisa de permissão de administrador para ativar o Modo Avançado.</message>
+    <message xml:lang="ru">Gaddar VPN нужно разрешение администратора, чтобы включить расширенный режим.</message>
+    <message xml:lang="tg">Gaddar VPN барои фаъол кардани реҷаи пешрафта иҷозати маъмурро лозим дорад.</message>
+    <message xml:lang="th">Gaddar VPN ต้องได้รับสิทธิ์ผู้ดูแลระบบเพื่อเปิดโหมดขั้นสูง</message>
+    <message xml:lang="tk">Giňişleýin tertibi açmak üçin Gaddar VPN-e administratoryň rugsady gerek.</message>
+    <message xml:lang="tr">Gaddar VPN'in Gelişmiş modu açabilmesi için yönetici izni gerekiyor.</message>
+    <message xml:lang="uk">Gaddar VPN потрібен дозвіл адміністратора, щоб увімкнути розширений режим.</message>
+    <message xml:lang="ur">ایڈوانسڈ موڈ آن کرنے کے لیے Gaddar VPN کو ایڈمنسٹریٹر کی اجازت درکار ہے۔</message>
+    <message xml:lang="uz">Kengaytirilgan rejimni yoqish uchun Gaddar VPNga administrator ruxsati kerak.</message>
+    <message xml:lang="vi">Gaddar VPN cần quyền quản trị viên để bật Chế độ nâng cao.</message>
+    <message xml:lang="zh">Gaddar VPN 需要管理员权限才能开启高级模式。</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/opt/Gaddar/resources/app.asar.unpacked/electron/tools/core/linux-arm64/gaddar-core-adv</annotate>
+  </action>
+</policyconfig>

@@ -1,0 +1,20 @@
+# Installed as is by the Linux packages, and compared byte for byte by
+# scripts/gen-polkit.js --check: LF on every checkout, Windows' included.
+scripts/linux/*.policy text eol=lf
+# Signed bytes: never changed by a checkout (Windows CRLF broke the signature).
+remote.json -text
+remote.json.sig -text
+# A shell script the Linux packages run as is.
+scripts/linux/*.tpl text eol=lf
+# Written by a generator and compared byte for byte by its --check
+# (npm run check:translations, on Windows too): LF on every checkout.
+android/app/src/main/res/values*/strings.xml text eol=lf
+android/app/src/main/res/values/languages.xml text eol=lf
+android/app/src/main/res/xml/locales_config.xml text eol=lf
+android/app/src/main/assets/block-ips.txt text eol=lf
+android/app/src/main/assets/donate.txt text eol=lf
+android/app/src/main/assets/raw-apps.txt text eol=lf
+android/app/src/main/java/com/gaddar/app/TorAppsList.kt text eol=lf
+apple/Localization/*.lproj/*.strings text eol=lf
+apple/Shared/TorAppsList.swift text eol=lf
+apple/Tunnel/RawAppsList.swift text eol=lf

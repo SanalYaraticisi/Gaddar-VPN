@@ -1,0 +1,11 @@
+{
+  "play": {
+    "live": false
+  },
+  "appStore": {
+    "live": false
+  },
+  "macAppStore": {
+    "live": false
+  }
+}
