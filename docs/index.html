@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gaddar VPN — Görünmez. Durdurulamaz.</title>
+  <meta name="description" content="Gaddar VPN: bağlantını engelleyen ağlarda siteleri ve uygulamaları açmak için kendi DPI aşma motorunu kullanan çok platformlu araç. Windows, macOS, Linux, Android ve iOS için ücretsiz indir.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#07070a">
+  <link rel="canonical" href="https://sanalyaraticisi.github.io/Gaddar-VPN/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Gaddar VPN — Görünmez. Durdurulamaz.">
+  <meta property="og:description" content="Kendi motoruyla engelleri aşan çok platformlu araç. Windows, macOS, Linux, Android ve iOS.">
+  <meta property="og:url" content="https://sanalyaraticisi.github.io/Gaddar-VPN/">
+  <meta property="og:image" content="https://sanalyaraticisi.github.io/Gaddar-VPN/assets/banner.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <script>document.documentElement.className += ' js';</script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5z"/></symbol>
+    <symbol id="i-telegram" viewBox="0 0 24 24"><path d="m21 4-3 16-7-5-4 3v-5L2.5 11z"/><path d="m7 13 14-9"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v6c0 4.5 3.1 7.7 7.5 9 4.4-1.3 7.5-4.5 7.5-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+    <symbol id="i-wand" viewBox="0 0 24 24"><path d="m4 20 11-11"/><path d="m14 4 6 6"/><path d="m16 2 1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/><path d="M5 9v4M3 11h4"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/><path d="m3 17 9 5 9-5"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 2.6 4.2 5.6 4.2 9s-1.4 6.4-4.2 9c-2.8-2.6-4.2-5.6-4.2-9S9.2 5.6 12 3z"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></symbol>
+    <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="11" rx="2"/><path d="M2 19h20"/></symbol>
+    <symbol id="i-tablet" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m0 0-5-5m5 5-5 5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 3 4.5 6v6c0 4.5 3.1 7.7 7.5 9 4.4-1.3 7.5-4.5 7.5-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  </defs>
+</svg>
+
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="#top" aria-label="Gaddar VPN">
+      <img src="assets/logo.png" alt="" width="40" height="40">
+      <b>Gaddar <span>VPN</span></b>
+    </a>
+    <nav class="nav" aria-label="Menü">
+      <a href="#features">Özellikler</a>
+      <a href="#install">Kurulum</a>
+      <a href="#screens">Ekran görüntüleri</a>
+      <a href="#faq">SSS</a>
+    </nav>
+    <div class="hdr-right">
+      <div class="lang" aria-label="Dil">
+        <a href="index.html" data-set-lang="tr" class="on" aria-current="page">TR</a>
+        <a href="en/index.html" data-set-lang="en">EN</a>
+      </div>
+      <a class="btn btn-tg btn-sm" href="https://t.me/SanalGhost" target="_blank" rel="noopener">
+        <svg class="i"><use href="#i-telegram"/></svg><span>Telegram</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ── hero ─────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <span class="pill"><i></i> Windows · macOS · Linux · Android · iOS</span>
+        <h1>Engelleri aş.<br><span>İz bırakma.</span></h1>
+        <p class="lead">Gaddar VPN, bağlantını engelleyen ağlarda siteleri ve uygulamaları açman için geliştirilmiş, <b>kendi motorunu içeren</b> çok platformlu bir araçtır. Ek sunucu gerekmez; tek tuşla başlat, istediğin an durdur.</p>
+        <div class="cta-row">
+          <a class="btn btn-red btn-lg" data-hero-download href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">
+            <svg class="i"><use href="#i-download"/></svg><span data-hero-label>Son sürümü indir</span>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#install">
+            <svg class="i"><use href="#i-book"/></svg><span>Kurulum rehberi</span>
+          </a>
+          <a class="btn btn-tg btn-lg" href="https://t.me/SanalGhost" target="_blank" rel="noopener" aria-label="Telegram kanalı">
+            <svg class="i"><use href="#i-telegram"/></svg>
+          </a>
+        </div>
+        <div class="detect-line" id="detect-line"><span class="dot"></span><span>Cihazın algılanıyor…</span></div>
+      </div>
+      <div class="hero-shot">
+        <div class="shot-frame">
+          <img src="screenshots/home.png" alt="Gaddar VPN ana ekranı: koruma açık, Türkiye haritası ve site listesi" width="1180" height="760">
+        </div>
+        <div class="float-card fc-1">
+          <div class="fc-ico"><svg><use href="#i-shield-check"/></svg></div>
+          <div>Korunuyor<small>Otomatik mod · Tek tuş</small></div>
+        </div>
+        <div class="float-card fc-2">
+          <div class="fc-ico"><svg><use href="#i-globe"/></svg></div>
+          <div>31 dil<small>Türkçe dâhil</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── features ─────────────────────────────────────── -->
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Neden Gaddar VPN?</span>
+        <h2>Hafif, hızlı, kendi başına çalışan bir motor.</h2>
+        <p>Karmaşık kurulum yok, hesap yok, abonelik yok. Cihazına kur, tek tuşla başlat.</p>
+      </div>
+      <div class="feat-grid">
+        <article class="card">
+          <div class="f-ico"><svg><use href="#i-cpu"/></svg></div>
+          <h3>Kendi motoru</h3>
+          <p>DPI aşma motoru uygulamanın içinde çalışır. Ek sunucu, hesap veya abonelik gerekmez.</p>
+        </article>
+        <article class="card">
+          <div class="f-ico"><svg><use href="#i-wand"/></svg></div>
+          <h3>Otomatik mod</h3>
+          <p>Ağın engelini aşan tekniği kendisi dener, öğrenir ve en iyisini seçer.</p>
+        </article>
+        <article class="card">
+          <div class="f-ico"><svg><use href="#i-layers"/></svg></div>
+          <h3>Gelişmiş mod</h3>
+          <p>Windows ve Linux'ta daha alt katmanda çalışan isteğe bağlı motorla daha inatçı engelleri aşar.</p>
+        </article>
+        <article class="card">
+          <div class="f-ico"><svg><use href="#i-sliders"/></svg></div>
+          <h3>Siteleri sen seç</h3>
+          <p>Yalnızca seçili siteleri yönlendir, kendi proxy'n gibi çalıştır veya bağlantıyı paylaş.</p>
+        </article>
+        <article class="card">
+          <div class="f-ico"><svg><use href="#i-shield"/></svg></div>
+          <h3>Reklam ve izleyici engeli</h3>
+          <p>Reklam ve izleyici alan adlarını engelle, kendi site listelerini ekle, bağlantıları izle.</p>
+        </article>
+        <article class="card">
+          <div class="f-ico"><svg><use href="#i-globe"/></svg></div>
+          <h3>31 dil, tek tuş</h3>
+          <p>Türkçe dâhil 31 dil. Başlatmak ve durdurmak için tek tuşa basman yeterli.</p>
+        </article>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>5</b><span>platform</span></div>
+        <div class="stat"><b>31</b><span>dil</span></div>
+        <div class="stat"><b>1</b><span>tuşla başlat</span></div>
+        <div class="stat"><b>0</b><span>hesap gerekir</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── install ──────────────────────────────────────── -->
+  <section id="install" class="install">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Kurulum</span>
+        <h2>Cihazına göre dakikalar içinde hazır.</h2>
+        <p>Sayfa cihazını otomatik algılar. Yanlışsa sekmelerden platformunu değiştirebilirsin. Son sürüm: <b data-version>v2.7.26</b></p>
+      </div>
+
+      <div class="detect-box" id="detect-card" hidden>
+        <div class="detect-ic"><svg><use href="#i-check"/></svg></div>
+        <div class="txt" id="detect-msg"></div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Platform seç" id="guide-tabs">
+        <button class="tab" type="button" role="tab" id="tab-windows" aria-controls="guide-windows" aria-selected="false" data-os-tab="windows">
+          <svg><use href="#i-monitor"/></svg> Windows
+        </button>
+        <button class="tab" type="button" role="tab" id="tab-android" aria-controls="guide-android" aria-selected="false" data-os-tab="android">
+          <svg><use href="#i-phone"/></svg> Android
+        </button>
+        <button class="tab" type="button" role="tab" id="tab-linux" aria-controls="guide-linux" aria-selected="false" data-os-tab="linux">
+          <svg><use href="#i-terminal"/></svg> Linux
+        </button>
+        <button class="tab" type="button" role="tab" id="tab-macos" aria-controls="guide-macos" aria-selected="false" data-os-tab="macos">
+          <svg><use href="#i-laptop"/></svg> macOS
+        </button>
+        <button class="tab" type="button" role="tab" id="tab-ios" aria-controls="guide-ios" aria-selected="false" data-os-tab="ios">
+          <svg><use href="#i-tablet"/></svg> iOS
+        </button>
+      </div>
+
+      <!-- Windows -->
+      <div class="panel" data-os-panel="windows" id="guide-windows" role="tabpanel" aria-labelledby="tab-windows">
+        <div class="guide">
+          <div>
+            <h3>Windows 10 / 11</h3>
+            <p class="sub">Masaüstü uygulaması · 64-bit, ARM64 ve 32-bit kurulumlar</p>
+            <div class="dl-row">
+              <a class="dl-btn primary" data-asset="windows-x64" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">
+                <svg><use href="#i-download"/></svg> Windows x64 · Önerilen
+              </a>
+              <a class="dl-btn" data-asset="windows-arm64" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">
+                <svg><use href="#i-download"/></svg> ARM64
+              </a>
+              <a class="dl-btn" data-asset="windows-ia32" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">
+                <svg><use href="#i-download"/></svg> 32-bit
+              </a>
+              <a class="dl-btn" data-asset="windows-legacy" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">
+                <svg><use href="#i-download"/></svg> Windows 7 / 8
+              </a>
+            </div>
+            <div class="note"><b>Not:</b> “Windows bilgisayarınızı korudu” uyarısı yeni sürümlerde normaldir: <b>Ek bilgi → Yine de çalıştır</b>. Kurulum yönetici izni istemez.</div>
+            <div class="alt-list">
+              <h4>Tüm sürümler</h4>
+              <div class="link-row">
+                <a data-release-link href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">GitHub Releases</a>
+                <a href="https://github.com/SanalYaraticisi/Gaddar-VPN" target="_blank" rel="noopener">Kaynak kod</a>
+              </div>
+            </div>
+          </div>
+          <div>
+            <ol class="steps">
+              <li>İndirdiğin <code>Setup.exe</code> dosyasına çift tıkla.</li>
+              <li>SmartScreen uyarısı çıkarsa <b>Ek bilgi → Yine de çalıştır</b> de.</li>
+              <li>Kurulumu tamamla ve <b>Gaddar VPN</b>'i aç.</li>
+              <li><b>Korumayı başlat</b>'a bas; ekranda “Korunuyor” yazısını gördüğünde hazırsın.</li>
+            </ol>
+            <div class="note"><b>İpucu:</b> Windows 7, 8 ve 8.1 için ayrı kurulum dosyasını kullan. Güncellemeler kurulumdan sonra otomatik gelir.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Android -->
+      <div class="panel" data-os-panel="android" id="guide-android" role="tabpanel" aria-labelledby="tab-android">
+        <div class="guide">
+          <div>
+            <h3>Android 8 ve üzeri</h3>
+            <p class="sub">Telefon ve tabletler · APK doğrudan kurulum</p>
+            <div class="dl-row">
+              <a class="dl-btn primary" data-asset="android-universal" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">
+                <svg><use href="#i-download"/></svg> Evrensel APK · Önerilen
+              </a>
+              <a class="dl-btn" data-asset="android-arm64" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">
+                <svg><use href="#i-download"/></svg> ARM64 (daha küçük)
+              </a>
+              <a class="dl-btn" data-asset="android-lite" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">
+                <svg><use href="#i-download"/></svg> Lite (Tor'suz, en küçük)
+              </a>
+            </div>
+            <div class="note"><b>Hangisini seçeyim?</b> Emin değilsen evrensel APK'yı indir. 64-bit ARM telefonlar için ARM64, en az yer kaplayan sürüm için Lite idealdir.</div>
+            <div class="alt-list">
+              <h4>Tüm sürümler</h4>
+              <div class="link-row">
+                <a data-release-link href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">GitHub Releases</a>
+                <a href="https://github.com/SanalYaraticisi/Gaddar-VPN" target="_blank" rel="noopener">Kaynak kod</a>
+              </div>
+            </div>
+          </div>
+          <div>
+            <ol class="steps">
+              <li>APK'yı indir ve bildirimden ya da <b>İndirilenler</b>'den aç.</li>
+              <li>“Bilinmeyen kaynaklara izin ver” derse <b>Ayarlar → İzin ver</b>'e dokun.</li>
+              <li>Kurulumu bitir, uygulamayı aç ve <b>VPN bağlantı isteğini</b> onayla.</li>
+              <li><b>Korumayı başlat</b>'a dokun. Artık tarayıcı ve uygulamalar engelleri aşabilir.</li>
+            </ol>
+            <div class="note"><b>Not:</b> Play Store sürümü henüz yok; APK'lar imzalıdır ve GitHub Releases üzerinden güncellenir. Yükleme sırasında yalnızca bu sayfadaki resmî bağlantıları kullan.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Linux -->
+      <div class="panel" data-os-panel="linux" id="guide-linux" role="tabpanel" aria-labelledby="tab-linux">
+        <div class="guide">
+          <div>
+            <h3>Linux</h3>
+            <p class="sub">Masaüstü uygulaması · AppImage, deb, rpm ve pacman</p>
+            <div class="dl-row">
+              <a class="dl-btn primary" data-asset="linux-appimage-x64" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">
+                <svg><use href="#i-download"/></svg> AppImage x86_64 · Önerilen
+              </a>
+              <a class="dl-btn" data-asset="linux-deb-x64" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">
+                <svg><use href="#i-download"/></svg> .deb
+              </a>
+              <a class="dl-btn" data-asset="linux-rpm-x64" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">
+                <svg><use href="#i-download"/></svg> .rpm
+              </a>
+              <a class="dl-btn" data-asset="linux-pacman-x64" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">
+                <svg><use href="#i-download"/></svg> .pacman
+              </a>
+            </div>
+            <div class="cmd">
+              <pre><code>chmod +x Gaddar-*-Linux-x86_64.AppImage
+./Gaddar-*-Linux-x86_64.AppImage</code></pre>
+              <button class="copy" type="button" aria-label="Komutu kopyala"><svg><use href="#i-copy"/></svg></button>
+            </div>
+            <div class="note"><b>Not:</b> Modern dağıtımlar (Ubuntu 22.04+, Debian 12+, Fedora 36+) ana paketi kullanır. AppImage açılmazsa <code>--appimage-extract-and-run</code> ekle veya Compat sürümünü dene.</div>
+            <details class="more">
+              <summary>Komutla kurulum: deb, rpm, pacman</summary>
+              <div class="more-in">
+                <p>Debian / Ubuntu:</p>
+                <div class="cmd"><pre><code>sudo apt install ./Gaddar-*-Linux-amd64.deb</code></pre><button class="copy" type="button" aria-label="Kopyala"><svg><use href="#i-copy"/></svg></button></div>
+                <p style="margin-top:10px">Fedora / openSUSE:</p>
+                <div class="cmd"><pre><code>sudo dnf install ./Gaddar-*-Linux-x86_64.rpm</code></pre><button class="copy" type="button" aria-label="Kopyala"><svg><use href="#i-copy"/></svg></button></div>
+                <p style="margin-top:10px">Arch / Manjaro:</p>
+                <div class="cmd"><pre><code>sudo pacman -U ./Gaddar-*-Linux-x64.pacman</code></pre><button class="copy" type="button" aria-label="Kopyala"><svg><use href="#i-copy"/></svg></button></div>
+              </div>
+            </details>
+            <details class="more">
+              <summary>Eski Linux sürümleri (Ubuntu 20.04, Debian 11, RHEL 8/9)</summary>
+              <div class="more-in">
+                <p>Bu sistemlerde glibc eski olduğu için Compat paketlerini kullan:</p>
+                <div class="link-row">
+                  <a data-asset="linux-compat-appimage-x64" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">Compat AppImage</a>
+                  <a data-asset="linux-compat-deb-x64" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">Compat .deb</a>
+                  <a data-asset="linux-compat-rpm-x64" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">Compat .rpm</a>
+                  <a data-asset="linux-compat-pacman-x64" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">Compat .pacman</a>
+                </div>
+              </div>
+            </details>
+            <details class="more">
+              <summary>Çok eski sistemler (CentOS 7, Debian 9, Ubuntu 16.04)</summary>
+              <div class="more-in">
+                <div class="link-row">
+                  <a data-asset="linux-old-appimage-x64" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">OldLinux AppImage</a>
+                  <a data-asset="linux-old-deb-x64" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">OldLinux .deb</a>
+                  <a data-asset="linux-old-rpm-x64" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">OldLinux .rpm</a>
+                </div>
+              </div>
+            </details>
+            <details class="more">
+              <summary>ARM64 (Raspberry Pi 4/5 ve ARM sunucular)</summary>
+              <div class="more-in">
+                <div class="link-row">
+                  <a data-asset="linux-appimage-arm64" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">ARM64 AppImage</a>
+                  <a data-asset="linux-deb-arm64" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">ARM64 .deb</a>
+                </div>
+              </div>
+            </details>
+          </div>
+          <div>
+            <ol class="steps">
+              <li>AppImage'ı indir ve yukarıdaki iki komutla çalıştırılabilir yapıp başlat.</li>
+              <li>Debian/Ubuntu, Fedora/openSUSE veya Arch kullanıyorsan aşağıdaki <b>Komutla kurulum</b> bölümünü aç.</li>
+              <li>Uygulama açılınca <b>Korumayı başlat</b>'a bas.</li>
+              <li>Masaüstü menüsüne eklemek için AppImage'ı dosya yöneticisinden veya uygulama menüsünden sabitleyebilirsin.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- macOS -->
+      <div class="panel" data-os-panel="macos" id="guide-macos" role="tabpanel" aria-labelledby="tab-macos">
+        <div class="guide">
+          <div>
+            <h3>macOS</h3>
+            <p class="sub">Apple Silicon ve Intel Mac'ler · DMG kurulumu</p>
+            <div class="dl-row">
+              <a class="dl-btn primary" data-asset="macos-arm64-dmg" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">
+                <svg><use href="#i-download"/></svg> Apple Silicon (M1–M4) · Önerilen
+              </a>
+              <a class="dl-btn" data-asset="macos-x64-dmg" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">
+                <svg><use href="#i-download"/></svg> Intel Mac
+              </a>
+            </div>
+            <div class="note"><b>Hangi Mac?</b> Apple menüsünden <b>Bu Mac Hakkında</b>'ya bak: “Yonga: Apple M…” yazıyorsa Apple Silicon, “İşlemci: Intel” yazıyorsa Intel sürümünü seç.</div>
+            <details class="more">
+              <summary>ZIP alternatifi</summary>
+              <div class="more-in">
+                <div class="link-row">
+                  <a data-asset="macos-arm64-zip" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">Apple Silicon ZIP</a>
+                  <a data-asset="macos-x64-zip" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">Intel ZIP</a>
+                </div>
+              </div>
+            </details>
+            <div class="alt-list">
+              <h4>Tüm sürümler</h4>
+              <div class="link-row">
+                <a data-release-link href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">GitHub Releases</a>
+              </div>
+            </div>
+          </div>
+          <div>
+            <ol class="steps">
+              <li>Mac'ine uygun DMG dosyasını indir ve aç.</li>
+              <li><b>Gaddar</b> uygulamasını <code>Uygulamalar</code> klasörüne sürükle.</li>
+              <li>İlk açılışta uyarı çıkarsa <b>Sistem Ayarları → Gizlilik ve Güvenlik → Yine de Aç</b> yolunu izle.</li>
+              <li>Uygulamayı başlat, VPN iznini onayla ve <b>Korumayı başlat</b>'a bas.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- iOS -->
+      <div class="panel" data-os-panel="ios" id="guide-ios" role="tabpanel" aria-labelledby="tab-ios">
+        <div class="guide">
+          <div>
+            <h3>iPhone ve iPad</h3>
+            <p class="sub">iOS 16+ · IPA (App Store henüz yok)</p>
+            <div class="dl-row">
+              <a class="dl-btn primary" data-asset="ios-ipa" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">
+                <svg><use href="#i-download"/></svg> iOS IPA indir
+              </a>
+            </div>
+            <div class="note"><b>Önemli:</b> IPA normal bir iPhone'a doğrudan kurulamaz. TrollStore (uyumlu iOS sürümü) veya kendi Apple geliştirici hesabınla imzalayarak yükleyebilirsin.</div>
+            <div class="alt-list">
+              <h4>Tüm sürümler</h4>
+              <div class="link-row">
+                <a data-release-link href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">GitHub Releases</a>
+              </div>
+            </div>
+          </div>
+          <div>
+            <ol class="steps">
+              <li>IPA dosyasını indir.</li>
+              <li>Cihazına kurmak için <b>TrollStore</b>'u ya da <b>Sideloadly / AltStore</b> gibi bir imzalama aracını kullan.</li>
+              <li>Kurulumdan sonra uygulamayı aç, VPN iznini ver ve <b>Korumayı başlat</b>'a dokun.</li>
+            </ol>
+            <div class="note"><b>Not:</b> App Store sürümü henüz yayınlanmadı. Yükleme yaparken yalnızca bu sayfadaki GitHub sürümünü kullan.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── screenshots ──────────────────────────────────── -->
+  <section id="screens">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Ekran görüntüleri</span>
+        <h2>Sade arayüz, ciddi motor.</h2>
+        <p>Koruma durumu, açılan siteler ve trafik tek ekranda. Dilersen koyu temaya geç.</p>
+      </div>
+      <div class="shots-big">
+        <figure>
+          <img src="screenshots/home.png" alt="Gaddar VPN ana ekranı" width="1180" height="760" loading="lazy">
+          <figcaption>Tek ekranda koruma durumu, açılan siteler ve anlık trafik.</figcaption>
+        </figure>
+      </div>
+      <div class="shots-two">
+        <figure>
+          <div class="shot-box"><img src="screenshots/settings.png" alt="Gaddar VPN ayarlar ekranı" width="1180" height="760" loading="lazy"></div>
+          <figcaption>Dil, tema, otomatik başlatma ve gelişmiş ayarlar.</figcaption>
+        </figure>
+        <figure>
+          <div class="shot-box"><img src="screenshots/about.png" alt="Gaddar VPN hakkında ekranı" width="1180" height="760" loading="lazy"></div>
+          <figcaption>Sürüm bilgisi, otomatik güncelleme ve güvenlik notları.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── faq ──────────────────────────────────────────── -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Sık sorulan sorular</span>
+        <h2>Merak ettiklerin.</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>Gaddar VPN nedir, klasik VPN mi?</summary>
+          <p>Gaddar VPN, trafiğini ayrı bir sunucuya taşımadan cihazının içindeki DPI aşma motoruyla engelleri aşar. Bu yüzden hızlıdır, ek sunucu gerektirmez ve hesap istemez.</p>
+        </details>
+        <details>
+          <summary>Ücretsiz mi, hesap açmam gerekiyor mu?</summary>
+          <p>Evet, ücretsizdir. Kayıt, e-posta veya abonelik yoktur; uygulamayı indirip doğrudan kullanabilirsin.</p>
+        </details>
+        <details>
+          <summary>Verilerim toplanıyor mu?</summary>
+          <p>Hayır. Ayarların, kayıtların ve site listelerin cihazında kalır. Ayrıntılar için <a href="https://github.com/SanalYaraticisi/Gaddar-VPN/blob/main/PRIVACY.md" target="_blank" rel="noopener" style="color:#ff9aa4">Gizlilik Politikası</a>'na bakabilirsin.</p>
+        </details>
+        <details>
+          <summary>Hangi platformlarda çalışır?</summary>
+          <p>Windows 10/11 (Windows 7/8 için ayrı kurulum), macOS (Apple Silicon ve Intel), Linux (AppImage, deb, rpm, pacman), Android 8+ ve iOS 16+.</p>
+        </details>
+        <details>
+          <summary>Android'de neden Play Store yok?</summary>
+          <p>APK'ları doğrudan GitHub Releases üzerinden yayınlıyoruz. Evrensel APK çoğu telefon için yeterlidir; ARM64 ve Lite sürümleri daha az yer kaplar.</p>
+        </details>
+        <details>
+          <summary>Güncellemeler nasıl gelir?</summary>
+          <p>Masaüstü ve Android uygulamaları yeni sürümleri otomatik denetler. İstersen <a href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases" target="_blank" rel="noopener" style="color:#ff9aa4">Releases</a> sayfasından elle de indirebilirsin.</p>
+        </details>
+        <details>
+          <summary>Bağlantı çalışmazsa ne yapmalıyım?</summary>
+          <p>Önce korumayı durdurup yeniden başlat; otomatik modun doğru tekniği seçmesini bekle. Sorun sürerse Windows/Linux'ta Ayarlar'dan gelişmiş modu dene veya <a href="https://t.me/SanalGhost" target="_blank" rel="noopener" style="color:#ff9aa4">Telegram</a> kanalından yaz.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── final CTA ────────────────────────────────────── -->
+  <section>
+    <div class="wrap">
+      <div class="final">
+        <div>
+          <h2>Bağlan. Özgür kal.</h2>
+          <p>Tek tuşla başlat, dilediğin an durdur. Gaddar VPN cihazında; hesap, abonelik veya ek sunucu olmadan.</p>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-red btn-lg" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">
+            <svg class="i"><use href="#i-download"/></svg> Son sürümü indir
+          </a>
+          <a class="btn btn-ghost btn-lg" href="https://t.me/SanalGhost" target="_blank" rel="noopener">
+            <svg class="i"><use href="#i-telegram"/></svg> Telegram
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-in">
+      <div>
+        <a class="foot-brand" href="#top">
+          <img src="assets/logo.png" alt="" width="34" height="34"> Gaddar VPN
+        </a>
+        <p style="margin:8px 0 0;max-width:380px">Görünmez. Durdurulamaz. Bağlantını engelleyen ağlarda özgürce gezin.</p>
+      </div>
+      <div class="foot-links">
+        <a href="https://github.com/SanalYaraticisi/Gaddar-VPN" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://t.me/SanalGhost" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://github.com/SanalYaraticisi/Gaddar-VPN/blob/main/README.md" target="_blank" rel="noopener">README</a>
+        <a href="https://github.com/SanalYaraticisi/Gaddar-VPN/blob/main/PRIVACY.md" target="_blank" rel="noopener">Gizlilik</a>
+        <a href="https://github.com/SanalYaraticisi/Gaddar-VPN/blob/main/LICENSE" target="_blank" rel="noopener">Lisans</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Gaddar VPN · MIT Lisansı ile dağıtılır.</span>
+      <span>Windows · macOS · Linux · Android · iOS</span>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>

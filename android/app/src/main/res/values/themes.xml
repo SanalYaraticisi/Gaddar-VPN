@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Light or dark by its parent (themes_base.xml, values-night). -->
+    <style name="Theme.Gaddar" parent="@style/GaddarBase">
+        <item name="android:colorPrimary">@color/bg</item>
+        <item name="android:colorPrimaryDark">@color/bg</item>
+        <item name="android:colorAccent">?attr/accentLight</item>
+        <item name="android:colorBackground">@color/bg</item>
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:statusBarColor">@color/bg</item>
+        <item name="android:navigationBarColor">@color/bg</item>
+        <item name="android:textColorPrimary">@color/text</item>
+        <item name="android:textColorSecondary">@color/text_dim</item>
+        <item name="android:textColorLink">?attr/accentLight</item>
+        <item name="android:colorControlHighlight">?attr/accentSoft</item>
+        <item name="android:alertDialogTheme">@style/Theme.Gaddar.Dialog</item>
+        <item name="accent">@color/accent</item>
+        <item name="accentLight">@color/accent_light</item>
+        <item name="accentSoft">@color/accent_soft</item>
+        <item name="accentLine">@color/accent_line</item>
+        <item name="accentButtonStart">@color/brand_royal</item>
+        <item name="accentButtonEnd">@color/accent</item>
+        <item name="cardGlass">false</item>
+        <item name="raisedFill">@color/surface_2</item>
+    </style>
+
+    <!-- Liquid glass (Settings → Appearance, Glass.kt): the cards as panes
+         of glass over the map. Laid over the theme. -->
+    <style name="Surface.Glass" parent="">
+        <item name="cardGlass">true</item>
+        <item name="raisedFill">@color/glass_film</item>
+    </style>
+
+    <style name="Theme.Gaddar.Dialog" parent="@style/GaddarDialogBase">
+        <item name="android:colorAccent">?attr/accentLight</item>
+        <item name="android:colorBackground">@color/surface_pop</item>
+        <item name="android:textColorPrimary">@color/text</item>
+        <item name="android:textColorSecondary">@color/text_dim</item>
+    </style>
+
+    <!-- The box in the middle of the screen (Popup.kt), which draws itself. -->
+    <style name="Theme.Gaddar.Popup" parent="Theme.Gaddar.Dialog">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowMinWidthMajor">0dp</item>
+        <item name="android:windowMinWidthMinor">0dp</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:backgroundDimAmount">0.62</item>
+    </style>
+
+    <!-- A small heading over a group, like the desktop's section titles. -->
+    <!-- A page's own title (the B design's 32px bold, as on the desktop). -->
+    <style name="PageTitle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">6dp</item>
+        <item name="android:layout_marginBottom">14dp</item>
+        <!-- Android 9 and later; older ones leave the attribute alone. -->
+        <item name="android:accessibilityHeading" tools:targetApi="28">true</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:textColor">@color/text</item>
+        <item name="android:textSize">30sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="SectionTitle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">22dp</item>
+        <item name="android:layout_marginBottom">8dp</item>
+        <item name="android:paddingStart">6dp</item>
+        <item name="android:paddingEnd">6dp</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:textColor">@color/text_dim</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <!-- A section title with an (i) at its end: a tap shows or hides the
+         explanations under the section's settings (issue #47). -->
+    <style name="SectionTitle.Explained">
+        <item name="android:drawableEnd">@drawable/ic_info</item>
+        <item name="android:drawableTint">@color/text_dim</item>
+        <item name="android:drawablePadding">8dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:minHeight">40dp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:background">?android:attr/selectableItemBackground</item>
+    </style>
+
+    <!-- The counters (StatsPanel.js Stat): label over a large tabular value. -->
+    <style name="StatTile">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/tile</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:padding">14dp</item>
+    </style>
+
+    <style name="StatHead">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+    </style>
+
+    <style name="StatIcon">
+        <item name="android:layout_width">15dp</item>
+        <item name="android:layout_height">15dp</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:tint">@color/text_faint</item>
+    </style>
+
+    <!-- One line, the size giving way first (large text, a long
+         language): broken in two ("Connec-tions"), the label pushed its
+         value below its neighbour's. -->
+    <style name="StatLabel">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:autoSizeTextType">uniform</item>
+        <item name="android:autoSizeMinTextSize">8sp</item>
+        <item name="android:autoSizeMaxTextSize">12.5sp</item>
+        <item name="android:autoSizeStepGranularity">0.5sp</item>
+        <item name="android:layout_marginStart">7dp</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:textColor">@color/text_dim</item>
+        <item name="android:textSize">12.5sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="StatValue">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">10dp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:textDirection">ltr</item>
+        <item name="android:textColor">@color/text</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+        <item name="android:letterSpacing">-0.01</item>
+    </style>
+
+    <!-- The About list (InfoPanel.js LinkRow): icon, label, chevron. -->
+    <style name="AboutRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:paddingTop">8dp</item>
+        <item name="android:paddingBottom">8dp</item>
+        <item name="android:background">@drawable/row</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <!-- An AboutRow that is one TextView: the tile and the chevron are its
+         compound drawables (row_*.xml, chevron_end.xml), one view instead of
+         four. -->
+    <style name="AboutRowText">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:gravity">center_vertical|start</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:paddingTop">8dp</item>
+        <item name="android:paddingBottom">8dp</item>
+        <item name="android:background">@drawable/row</item>
+        <item name="android:drawablePadding">14dp</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:textColor">@color/text</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:drawableEnd">@drawable/chevron_end</item>
+    </style>
+
+    <!-- Its tag lets Fit hide it where a row needs the room. -->
+    <style name="RowIcon">
+        <item name="android:tag">tile</item>
+        <item name="android:layout_width">30dp</item>
+        <item name="android:layout_height">30dp</item>
+        <item name="android:padding">7dp</item>
+        <item name="android:background">@drawable/icon_tile</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:tint">?attr/accentLight</item>
+    </style>
+
+    <style name="RowLabel">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginStart">14dp</item>
+        <item name="android:layout_marginEnd">8dp</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:textColor">@color/text</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <style name="Chevron">
+        <item name="android:layout_width">18dp</item>
+        <item name="android:layout_height">18dp</item>
+        <item name="android:src">@drawable/ic_chevron</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:tint">@color/text_faint</item>
+    </style>
+
+    <!-- Between rows, from under the label to the card's edge. -->
+    <style name="Divider">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">1dp</item>
+        <item name="android:layout_marginStart">58dp</item>
+        <item name="android:background">@color/line</item>
+    </style>
+
+    <!-- The Settings bar's title, in sp like every other text: the
+         system's is in dp and stayed small with large text. -->
+    <style name="ToolbarTitle" parent="@android:style/TextAppearance.Material.Widget.Toolbar.Title">
+        <item name="android:textSize">20sp</item>
+    </style>
+
+    <style name="Link">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:textColor">?attr/accentLight</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:background">@drawable/pressable</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+</resources>

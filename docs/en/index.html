@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gaddar VPN — Unseen. Unstoppable.</title>
+  <meta name="description" content="Gaddar VPN is a cross-platform tool with its own DPI-bypass engine that opens sites and apps on networks that block your connection. Free for Windows, macOS, Linux, Android and iOS.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#07070a">
+  <link rel="canonical" href="https://sanalyaraticisi.github.io/Gaddar-VPN/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Gaddar VPN — Unseen. Unstoppable.">
+  <meta property="og:description" content="A cross-platform tool that breaks through blocks with its own engine. Windows, macOS, Linux, Android and iOS.">
+  <meta property="og:url" content="https://sanalyaraticisi.github.io/Gaddar-VPN/en/">
+  <meta property="og:image" content="https://sanalyaraticisi.github.io/Gaddar-VPN/assets/banner.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <script>document.documentElement.className += ' js';</script>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5z"/></symbol>
+    <symbol id="i-telegram" viewBox="0 0 24 24"><path d="m21 4-3 16-7-5-4 3v-5L2.5 11z"/><path d="m7 13 14-9"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v6c0 4.5 3.1 7.7 7.5 9 4.4-1.3 7.5-4.5 7.5-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+    <symbol id="i-wand" viewBox="0 0 24 24"><path d="m4 20 11-11"/><path d="m14 4 6 6"/><path d="m16 2 1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/><path d="M5 9v4M3 11h4"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/><path d="m3 17 9 5 9-5"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 2.6 4.2 5.6 4.2 9s-1.4 6.4-4.2 9c-2.8-2.6-4.2-5.6-4.2-9S9.2 5.6 12 3z"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></symbol>
+    <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="11" rx="2"/><path d="M2 19h20"/></symbol>
+    <symbol id="i-tablet" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m0 0-5-5m5 5-5 5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 3 4.5 6v6c0 4.5 3.1 7.7 7.5 9 4.4-1.3 7.5-4.5 7.5-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  </defs>
+</svg>
+
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="#top" aria-label="Gaddar VPN">
+      <img src="../assets/logo.png" alt="" width="40" height="40">
+      <b>Gaddar <span>VPN</span></b>
+    </a>
+    <nav class="nav" aria-label="Menu">
+      <a href="#features">Features</a>
+      <a href="#install">Install</a>
+      <a href="#screens">Screenshots</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="hdr-right">
+      <div class="lang" aria-label="Language">
+        <a href="../index.html" data-set-lang="tr">TR</a>
+        <a href="index.html" data-set-lang="en" class="on" aria-current="page">EN</a>
+      </div>
+      <a class="btn btn-tg btn-sm" href="https://t.me/SanalGhost" target="_blank" rel="noopener">
+        <svg class="i"><use href="#i-telegram"/></svg><span>Telegram</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ── hero ─────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <span class="pill"><i></i> Windows · macOS · Linux · Android · iOS</span>
+        <h1>Break through.<br><span>Leave no trace.</span></h1>
+        <p class="lead">Gaddar VPN is a cross-platform tool built to open sites and apps on networks that block your connection — with <b>its own engine inside</b>. No extra server. One tap to start, stop whenever you want.</p>
+        <div class="cta-row">
+          <a class="btn btn-red btn-lg" data-hero-download href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">
+            <svg class="i"><use href="#i-download"/></svg><span data-hero-label>Download latest release</span>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#install">
+            <svg class="i"><use href="#i-book"/></svg><span>Install guide</span>
+          </a>
+          <a class="btn btn-tg btn-lg" href="https://t.me/SanalGhost" target="_blank" rel="noopener" aria-label="Telegram channel">
+            <svg class="i"><use href="#i-telegram"/></svg>
+          </a>
+        </div>
+        <div class="detect-line" id="detect-line"><span class="dot"></span><span>Detecting your device…</span></div>
+      </div>
+      <div class="hero-shot">
+        <div class="shot-frame">
+          <img src="../screenshots/home.png" alt="Gaddar VPN home screen: protection on, map and site list" width="1180" height="760">
+        </div>
+        <div class="float-card fc-1">
+          <div class="fc-ico"><svg><use href="#i-shield-check"/></svg></div>
+          <div>Protected<small>Auto mode · One tap</small></div>
+        </div>
+        <div class="float-card fc-2">
+          <div class="fc-ico"><svg><use href="#i-globe"/></svg></div>
+          <div>31 languages<small>Including English</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── features ─────────────────────────────────────── -->
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Why Gaddar VPN?</span>
+        <h2>Lightweight, fast, self-contained.</h2>
+        <p>No complicated setup, no account, no subscription. Install it, start it with one tap.</p>
+      </div>
+      <div class="feat-grid">
+        <article class="card">
+          <div class="f-ico"><svg><use href="#i-cpu"/></svg></div>
+          <h3>Its own engine</h3>
+          <p>The DPI-bypass engine runs inside the app. No extra server, no account, no subscription.</p>
+        </article>
+        <article class="card">
+          <div class="f-ico"><svg><use href="#i-wand"/></svg></div>
+          <h3>Auto mode</h3>
+          <p>It tries the techniques that get past your network's block, learns, and picks the best one.</p>
+        </article>
+        <article class="card">
+          <div class="f-ico"><svg><use href="#i-layers"/></svg></div>
+          <h3>Advanced mode</h3>
+          <p>An optional lower-level engine on Windows and Linux for stubborn blocks.</p>
+        </article>
+        <article class="card">
+          <div class="f-ico"><svg><use href="#i-sliders"/></svg></div>
+          <h3>You pick the sites</h3>
+          <p>Route only selected sites, run it as your own proxy, or share the connection.</p>
+        </article>
+        <article class="card">
+          <div class="f-ico"><svg><use href="#i-shield"/></svg></div>
+          <h3>Ad &amp; tracker blocking</h3>
+          <p>Block ad and tracker domains, add your own site lists and watch the connections.</p>
+        </article>
+        <article class="card">
+          <div class="f-ico"><svg><use href="#i-globe"/></svg></div>
+          <h3>31 languages, one tap</h3>
+          <p>Available in 31 languages, English included. One button to start, one to stop.</p>
+        </article>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>5</b><span>platforms</span></div>
+        <div class="stat"><b>31</b><span>languages</span></div>
+        <div class="stat"><b>1</b><span>tap to start</span></div>
+        <div class="stat"><b>0</b><span>accounts needed</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── install ──────────────────────────────────────── -->
+  <section id="install" class="install">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Install</span>
+        <h2>Ready in minutes, for your device.</h2>
+        <p>This page detects your device automatically. If it guessed wrong, switch platforms with the tabs. Latest release: <b data-version>v2.7.26</b></p>
+      </div>
+
+      <div class="detect-box" id="detect-card" hidden>
+        <div class="detect-ic"><svg><use href="#i-check"/></svg></div>
+        <div class="txt" id="detect-msg"></div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Choose your platform" id="guide-tabs">
+        <button class="tab" type="button" role="tab" id="tab-windows" aria-controls="guide-windows" aria-selected="false" data-os-tab="windows">
+          <svg><use href="#i-monitor"/></svg> Windows
+        </button>
+        <button class="tab" type="button" role="tab" id="tab-android" aria-controls="guide-android" aria-selected="false" data-os-tab="android">
+          <svg><use href="#i-phone"/></svg> Android
+        </button>
+        <button class="tab" type="button" role="tab" id="tab-linux" aria-controls="guide-linux" aria-selected="false" data-os-tab="linux">
+          <svg><use href="#i-terminal"/></svg> Linux
+        </button>
+        <button class="tab" type="button" role="tab" id="tab-macos" aria-controls="guide-macos" aria-selected="false" data-os-tab="macos">
+          <svg><use href="#i-laptop"/></svg> macOS
+        </button>
+        <button class="tab" type="button" role="tab" id="tab-ios" aria-controls="guide-ios" aria-selected="false" data-os-tab="ios">
+          <svg><use href="#i-tablet"/></svg> iOS
+        </button>
+      </div>
+
+      <!-- Windows -->
+      <div class="panel" data-os-panel="windows" id="guide-windows" role="tabpanel" aria-labelledby="tab-windows">
+        <div class="guide">
+          <div>
+            <h3>Windows 10 / 11</h3>
+            <p class="sub">Desktop app · 64-bit, ARM64 and 32-bit installers</p>
+            <div class="dl-row">
+              <a class="dl-btn primary" data-asset="windows-x64" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">
+                <svg><use href="#i-download"/></svg> Windows x64 · Recommended
+              </a>
+              <a class="dl-btn" data-asset="windows-arm64" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">
+                <svg><use href="#i-download"/></svg> ARM64
+              </a>
+              <a class="dl-btn" data-asset="windows-ia32" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">
+                <svg><use href="#i-download"/></svg> 32-bit
+              </a>
+              <a class="dl-btn" data-asset="windows-legacy" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">
+                <svg><use href="#i-download"/></svg> Windows 7 / 8
+              </a>
+            </div>
+            <div class="note"><b>Note:</b> “Windows protected your PC” is normal for a new release: click <b>More info → Run anyway</b>. The installer does not need administrator rights.</div>
+            <div class="alt-list">
+              <h4>All releases</h4>
+              <div class="link-row">
+                <a data-release-link href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">GitHub Releases</a>
+                <a href="https://github.com/SanalYaraticisi/Gaddar-VPN" target="_blank" rel="noopener">Source code</a>
+              </div>
+            </div>
+          </div>
+          <div>
+            <ol class="steps">
+              <li>Double-click the <code>Setup.exe</code> you downloaded.</li>
+              <li>If SmartScreen warns you, click <b>More info → Run anyway</b>.</li>
+              <li>Finish setup and open <b>Gaddar VPN</b>.</li>
+              <li>Press <b>Start protection</b>; when the screen says “Protected”, you are done.</li>
+            </ol>
+            <div class="note"><b>Tip:</b> Use the separate installer for Windows 7, 8 and 8.1. Updates arrive automatically after installation.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Android -->
+      <div class="panel" data-os-panel="android" id="guide-android" role="tabpanel" aria-labelledby="tab-android">
+        <div class="guide">
+          <div>
+            <h3>Android 8 and later</h3>
+            <p class="sub">Phones and tablets · direct APK install</p>
+            <div class="dl-row">
+              <a class="dl-btn primary" data-asset="android-universal" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">
+                <svg><use href="#i-download"/></svg> Universal APK · Recommended
+              </a>
+              <a class="dl-btn" data-asset="android-arm64" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">
+                <svg><use href="#i-download"/></svg> ARM64 (smaller)
+              </a>
+              <a class="dl-btn" data-asset="android-lite" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">
+                <svg><use href="#i-download"/></svg> Lite (no Tor, smallest)
+              </a>
+            </div>
+            <div class="note"><b>Which one?</b> If unsure, download the universal APK. ARM64 is for 64-bit ARM phones; Lite is the smallest and leaves out Tor.</div>
+            <div class="alt-list">
+              <h4>All releases</h4>
+              <div class="link-row">
+                <a data-release-link href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">GitHub Releases</a>
+                <a href="https://github.com/SanalYaraticisi/Gaddar-VPN" target="_blank" rel="noopener">Source code</a>
+              </div>
+            </div>
+          </div>
+          <div>
+            <ol class="steps">
+              <li>Download the APK and open it from the notification or <b>Downloads</b>.</li>
+              <li>If Android asks, tap <b>Settings → Allow</b> to permit installs from unknown sources.</li>
+              <li>Finish installing, open the app and approve the <b>VPN connection request</b>.</li>
+              <li>Tap <b>Start protection</b>. Browsers and apps can now get past blocks.</li>
+            </ol>
+            <div class="note"><b>Note:</b> There is no Play Store release yet. APKs are signed and update through GitHub Releases. Only use the official links on this page.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Linux -->
+      <div class="panel" data-os-panel="linux" id="guide-linux" role="tabpanel" aria-labelledby="tab-linux">
+        <div class="guide">
+          <div>
+            <h3>Linux</h3>
+            <p class="sub">Desktop app · AppImage, deb, rpm and pacman</p>
+            <div class="dl-row">
+              <a class="dl-btn primary" data-asset="linux-appimage-x64" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">
+                <svg><use href="#i-download"/></svg> AppImage x86_64 · Recommended
+              </a>
+              <a class="dl-btn" data-asset="linux-deb-x64" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">
+                <svg><use href="#i-download"/></svg> .deb
+              </a>
+              <a class="dl-btn" data-asset="linux-rpm-x64" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">
+                <svg><use href="#i-download"/></svg> .rpm
+              </a>
+              <a class="dl-btn" data-asset="linux-pacman-x64" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">
+                <svg><use href="#i-download"/></svg> .pacman
+              </a>
+            </div>
+            <div class="cmd">
+              <pre><code>chmod +x Gaddar-*-Linux-x86_64.AppImage
+./Gaddar-*-Linux-x86_64.AppImage</code></pre>
+              <button class="copy" type="button" aria-label="Copy command"><svg><use href="#i-copy"/></svg></button>
+            </div>
+            <div class="note"><b>Note:</b> Modern distros (Ubuntu 22.04+, Debian 12+, Fedora 36+) use the main packages. If the AppImage does not open, add <code>--appimage-extract-and-run</code> or try the Compat build.</div>
+            <details class="more">
+              <summary>Install with a command: deb, rpm, pacman</summary>
+              <div class="more-in">
+                <p>Debian / Ubuntu:</p>
+                <div class="cmd"><pre><code>sudo apt install ./Gaddar-*-Linux-amd64.deb</code></pre><button class="copy" type="button" aria-label="Copy"><svg><use href="#i-copy"/></svg></button></div>
+                <p style="margin-top:10px">Fedora / openSUSE:</p>
+                <div class="cmd"><pre><code>sudo dnf install ./Gaddar-*-Linux-x86_64.rpm</code></pre><button class="copy" type="button" aria-label="Copy"><svg><use href="#i-copy"/></svg></button></div>
+                <p style="margin-top:10px">Arch / Manjaro:</p>
+                <div class="cmd"><pre><code>sudo pacman -U ./Gaddar-*-Linux-x64.pacman</code></pre><button class="copy" type="button" aria-label="Copy"><svg><use href="#i-copy"/></svg></button></div>
+              </div>
+            </details>
+            <details class="more">
+              <summary>Older Linux systems (Ubuntu 20.04, Debian 11, RHEL 8/9)</summary>
+              <div class="more-in">
+                <p>These systems ship an older glibc; use the Compat packages:</p>
+                <div class="link-row">
+                  <a data-asset="linux-compat-appimage-x64" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">Compat AppImage</a>
+                  <a data-asset="linux-compat-deb-x64" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">Compat .deb</a>
+                  <a data-asset="linux-compat-rpm-x64" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">Compat .rpm</a>
+                  <a data-asset="linux-compat-pacman-x64" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">Compat .pacman</a>
+                </div>
+              </div>
+            </details>
+            <details class="more">
+              <summary>Very old systems (CentOS 7, Debian 9, Ubuntu 16.04)</summary>
+              <div class="more-in">
+                <div class="link-row">
+                  <a data-asset="linux-old-appimage-x64" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">OldLinux AppImage</a>
+                  <a data-asset="linux-old-deb-x64" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">OldLinux .deb</a>
+                  <a data-asset="linux-old-rpm-x64" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">OldLinux .rpm</a>
+                </div>
+              </div>
+            </details>
+            <details class="more">
+              <summary>ARM64 (Raspberry Pi 4/5 and ARM servers)</summary>
+              <div class="more-in">
+                <div class="link-row">
+                  <a data-asset="linux-appimage-arm64" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">ARM64 AppImage</a>
+                  <a data-asset="linux-deb-arm64" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">ARM64 .deb</a>
+                </div>
+              </div>
+            </details>
+          </div>
+          <div>
+            <ol class="steps">
+              <li>Download the AppImage, then run the two commands above to make it executable and start it.</li>
+              <li>On Debian/Ubuntu, Fedora/openSUSE or Arch, open the <b>Install with a command</b> section below.</li>
+              <li>When the app opens, press <b>Start protection</b>.</li>
+              <li>To pin it to your desktop menu, add the AppImage from your file manager or app menu.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- macOS -->
+      <div class="panel" data-os-panel="macos" id="guide-macos" role="tabpanel" aria-labelledby="tab-macos">
+        <div class="guide">
+          <div>
+            <h3>macOS</h3>
+            <p class="sub">Apple Silicon and Intel Macs · DMG install</p>
+            <div class="dl-row">
+              <a class="dl-btn primary" data-asset="macos-arm64-dmg" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">
+                <svg><use href="#i-download"/></svg> Apple Silicon (M1–M4) · Recommended
+              </a>
+              <a class="dl-btn" data-asset="macos-x64-dmg" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">
+                <svg><use href="#i-download"/></svg> Intel Mac
+              </a>
+            </div>
+            <div class="note"><b>Which Mac?</b> Open the Apple menu → <b>About This Mac</b>: “Chip: Apple M…” means Apple Silicon; “Processor: Intel” means Intel.</div>
+            <details class="more">
+              <summary>ZIP alternative</summary>
+              <div class="more-in">
+                <div class="link-row">
+                  <a data-asset="macos-arm64-zip" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">Apple Silicon ZIP</a>
+                  <a data-asset="macos-x64-zip" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">Intel ZIP</a>
+                </div>
+              </div>
+            </details>
+            <div class="alt-list">
+              <h4>All releases</h4>
+              <div class="link-row">
+                <a data-release-link href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">GitHub Releases</a>
+              </div>
+            </div>
+          </div>
+          <div>
+            <ol class="steps">
+              <li>Download the DMG that matches your Mac and open it.</li>
+              <li>Drag <b>Gaddar</b> into your <code>Applications</code> folder.</li>
+              <li>If macOS warns on first launch, go to <b>System Settings → Privacy &amp; Security → Open Anyway</b>.</li>
+              <li>Launch the app, approve the VPN permission and press <b>Start protection</b>.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- iOS -->
+      <div class="panel" data-os-panel="ios" id="guide-ios" role="tabpanel" aria-labelledby="tab-ios">
+        <div class="guide">
+          <div>
+            <h3>iPhone and iPad</h3>
+            <p class="sub">iOS 16+ · IPA (not on the App Store yet)</p>
+            <div class="dl-row">
+              <a class="dl-btn primary" data-asset="ios-ipa" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">
+                <svg><use href="#i-download"/></svg> Download iOS IPA
+              </a>
+            </div>
+            <div class="note"><b>Important:</b> An IPA cannot be installed on a regular iPhone by itself. Use TrollStore (on a compatible iOS version) or sign it with your own Apple developer account.</div>
+            <div class="alt-list">
+              <h4>All releases</h4>
+              <div class="link-row">
+                <a data-release-link href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">GitHub Releases</a>
+              </div>
+            </div>
+          </div>
+          <div>
+            <ol class="steps">
+              <li>Download the IPA file.</li>
+              <li>Install it with <b>TrollStore</b>, or sign it using a tool such as <b>Sideloadly / AltStore</b>.</li>
+              <li>After installing, open the app, allow the VPN permission and tap <b>Start protection</b>.</li>
+            </ol>
+            <div class="note"><b>Note:</b> There is no App Store release yet. Only install the GitHub build from this page.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── screenshots ──────────────────────────────────── -->
+  <section id="screens">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Screenshots</span>
+        <h2>Clean interface, serious engine.</h2>
+        <p>Protection status, opened sites and live traffic on one screen. Switch to dark theme if you like.</p>
+      </div>
+      <div class="shots-big">
+        <figure>
+          <img src="../screenshots/home.png" alt="Gaddar VPN home screen" width="1180" height="760" loading="lazy">
+          <figcaption>Protection status, opened sites and live traffic on one screen.</figcaption>
+        </figure>
+      </div>
+      <div class="shots-two">
+        <figure>
+          <div class="shot-box"><img src="../screenshots/settings.png" alt="Gaddar VPN settings screen" width="1180" height="760" loading="lazy"></div>
+          <figcaption>Language, theme, autostart and advanced settings.</figcaption>
+        </figure>
+        <figure>
+          <div class="shot-box"><img src="../screenshots/about.png" alt="Gaddar VPN about screen" width="1180" height="760" loading="lazy"></div>
+          <figcaption>Version, automatic updates and security notes.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── faq ──────────────────────────────────────────── -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">FAQ</span>
+        <h2>Questions you might have.</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>What is Gaddar VPN — is it a classic VPN?</summary>
+          <p>It is not a classic VPN. Gaddar VPN breaks through blocks with a DPI-bypass engine inside your device, without moving your traffic to a separate server. That makes it fast, with no extra server and no account.</p>
+        </details>
+        <details>
+          <summary>Is it free? Do I need an account?</summary>
+          <p>Yes, it is free. There is no sign-up, email or subscription; download it and use it right away.</p>
+        </details>
+        <details>
+          <summary>Is my data collected?</summary>
+          <p>No. Settings, logs and site lists stay on your device. See the <a href="https://github.com/SanalYaraticisi/Gaddar-VPN/blob/main/PRIVACY.md" target="_blank" rel="noopener" style="color:#ff9aa4">Privacy Policy</a> for details.</p>
+        </details>
+        <details>
+          <summary>Which platforms does it run on?</summary>
+          <p>Windows 10/11 (separate installer for Windows 7/8), macOS (Apple Silicon and Intel), Linux (AppImage, deb, rpm, pacman), Android 8+ and iOS 16+.</p>
+        </details>
+        <details>
+          <summary>Why is there no Play Store version?</summary>
+          <p>We publish APKs directly on GitHub Releases. The universal APK works on most phones; ARM64 and Lite builds take less space.</p>
+        </details>
+        <details>
+          <summary>How do updates work?</summary>
+          <p>Desktop and Android apps check for new releases automatically. You can also download manually from the <a href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases" target="_blank" rel="noopener" style="color:#ff9aa4">Releases</a> page.</p>
+        </details>
+        <details>
+          <summary>What if the connection does not work?</summary>
+          <p>Stop and restart protection and let auto mode pick the right technique. If the problem persists, try Advanced mode on Windows/Linux from Settings, or reach us on <a href="https://t.me/SanalGhost" target="_blank" rel="noopener" style="color:#ff9aa4">Telegram</a>.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── final CTA ────────────────────────────────────── -->
+  <section>
+    <div class="wrap">
+      <div class="final">
+        <div>
+          <h2>Connect. Stay free.</h2>
+          <p>One tap to start, stop whenever you want. Gaddar VPN lives on your device — no account, subscription or extra server.</p>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-red btn-lg" href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest" target="_blank" rel="noopener">
+            <svg class="i"><use href="#i-download"/></svg> Download latest release
+          </a>
+          <a class="btn btn-ghost btn-lg" href="https://t.me/SanalGhost" target="_blank" rel="noopener">
+            <svg class="i"><use href="#i-telegram"/></svg> Telegram
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-in">
+      <div>
+        <a class="foot-brand" href="#top">
+          <img src="../assets/logo.png" alt="" width="34" height="34"> Gaddar VPN
+        </a>
+        <p style="margin:8px 0 0;max-width:380px">Unseen. Unstoppable. Browse freely on networks that block your connection.</p>
+      </div>
+      <div class="foot-links">
+        <a href="https://github.com/SanalYaraticisi/Gaddar-VPN" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/SanalYaraticisi/Gaddar-VPN/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://t.me/SanalGhost" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://github.com/SanalYaraticisi/Gaddar-VPN/blob/main/README.md" target="_blank" rel="noopener">README</a>
+        <a href="https://github.com/SanalYaraticisi/Gaddar-VPN/blob/main/PRIVACY.md" target="_blank" rel="noopener">Privacy</a>
+        <a href="https://github.com/SanalYaraticisi/Gaddar-VPN/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Gaddar VPN · Distributed under the MIT License.</span>
+      <span>Windows · macOS · Linux · Android · iOS</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../app.js" defer></script>
+</body>
+</html>

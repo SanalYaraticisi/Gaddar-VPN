@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Gaddar",
+  "mainBinaryName": "Gaddar",
+  "version": "../package.json",
+  "identifier": "com.gaddar.app",
+  "build": {
+    "frontendDist": "../out"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [],
+    "security": {
+      "csp": null,
+      "capabilities": [
+        "main"
+      ]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "publisher": "Gaddar",
+    "copyright": "Copyright © 2026 Codeshare Technology Ltd",
+    "category": "Utility",
+    "shortDescription": "Gaddar VPN",
+    "icon": [
+      "icons/icon.icns",
+      "../public/icon.png",
+      "../public/icon.ico"
+    ],
+    "targets": [
+      "app"
+    ],
+    "resources": {
+      "stage/": "./"
+    },
+    "macOS": {
+      "minimumSystemVersion": "12.0"
+    }
+  }
+}

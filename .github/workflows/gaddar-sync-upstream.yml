@@ -1,0 +1,154 @@
+name: Sync upstream
+
+# Once a day: take the newest upstream Shroudly tag, overlay Gaddar VPN's
+# branding and rebrand script, rebuild the tree with scripts/gaddar-rebrand.py,
+# check it, commit to main and start Build & Release for the new version.
+# A tag pushed with GITHUB_TOKEN does not start a workflow, so the release is
+# started with workflow_dispatch (which does).
+
+on:
+  schedule:
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Rebuild even when the upstream tag is the one already synced'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: upstream-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.RELEASE_TOKEN || secrets.GITHUB_TOKEN }}
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install image library
+        run: python3 -m pip install --quiet pillow
+
+      - name: Find newest upstream tag
+        id: up
+        run: |
+          set -euo pipefail
+          tag=$(git ls-remote --tags https://github.com/umutxyp/Shroudly.git \
+            | awk '{print $2}' | sed 's#^refs/tags/##' | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' \
+            | sort -V | tail -n 1)
+          [ -n "$tag" ] || { echo "No upstream tag found"; exit 1; }
+          cur=$(cat .gaddar-upstream 2>/dev/null || echo "")
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "current=$cur" >> "$GITHUB_OUTPUT"
+          echo "Upstream newest: $tag (synced: ${cur:-none})"
+
+      - name: Decide whether to sync
+        id: go
+        env:
+          TAG: ${{ steps.up.outputs.tag }}
+          CUR: ${{ steps.up.outputs.current }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force }}
+        run: |
+          if [ "$TAG" = "$CUR" ] && [ "$FORCE" != "true" ]; then
+            echo "Already at $TAG."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Overlay upstream source and rebrand
+        if: steps.go.outputs.run == 'true'
+        env:
+          TAG: ${{ steps.up.outputs.tag }}
+        run: |
+          set -euo pipefail
+          tmp="$RUNNER_TEMP/upstream"
+          rm -rf "$tmp"; mkdir -p "$tmp"
+          curl -fsSL "https://codeload.github.com/umutxyp/Shroudly/tar.gz/refs/tags/$TAG" \
+            | tar -xz -C "$tmp" --strip-components=1
+          # Everything comes from upstream except the Gaddar-only files.
+          rsync -a --delete \
+            --exclude='/.git/' --exclude='/branding/' \
+            --exclude='/scripts/gaddar-rebrand.py' \
+            --exclude='/.github/workflows/gaddar-sync-upstream.yml' \
+            --exclude='/.gaddar-upstream' \
+            --exclude='/docs/' \
+            "$tmp"/ ./
+          python3 scripts/gaddar-rebrand.py
+
+      - name: Check generated files and translations
+        if: steps.go.outputs.run == 'true'
+        run: |
+          set -euo pipefail
+          node scripts/check-translations.js
+          node scripts/gen-brands.js --check
+          node scripts/gen-families.js --check
+          node scripts/gen-polkit.js --check
+          node android/scripts/gen-strings.js --check
+          node apple/scripts/gen-strings.js --check
+          node android/scripts/gen-donate.js --check
+
+      - name: Check no old brand remains
+        if: steps.go.outputs.run == 'true'
+        run: |
+          set -euo pipefail
+          if grep -rniE 'shroudly|codeshare|umutxyp|umut bayraktar|bayraktar|devbayraktar' \
+              --exclude-dir=.git --exclude-dir=branding --exclude='*.png' --exclude='*.jpg' \
+              --exclude='*.ico' --exclude='*.icns' --exclude='*.jar' --exclude='*.woff*' \
+              --exclude='*.so' --exclude='*.ttf' . \
+              | grep -v 'Codeshare Technology Ltd' \
+              | grep -v 'scripts/gaddar-rebrand.py' \
+              | grep -v '.github/workflows/gaddar-sync-upstream.yml' \
+              | grep -v '^Binary file'; then
+            echo "Old brand found above."; exit 1
+          fi
+
+      - name: Commit and push to main
+        if: steps.go.outputs.run == 'true'
+        env:
+          TAG: ${{ steps.up.outputs.tag }}
+        run: |
+          set -euo pipefail
+          printf '%s\n' "$TAG" > .gaddar-upstream
+          version=$(node -p "require('./package.json').version")
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No change after rebrand."
+          else
+            git commit -q -m "Prepare v${version}"
+            git push origin HEAD:main
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+        id: commit
+
+      - name: Start the release build
+        if: steps.go.outputs.run == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN || secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.commit.outputs.version }}
+        run: |
+          set -euo pipefail
+          if gh release view "v$VERSION" >/dev/null 2>&1; then
+            echo "Release v$VERSION already exists; not rebuilding."
+            exit 0
+          fi
+          gh workflow run release.yml --ref main -f publish=true
+          echo "Started Build & Release for v$VERSION."

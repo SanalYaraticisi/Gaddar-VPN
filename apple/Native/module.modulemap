@@ -1,0 +1,4 @@
+module GaddarNative {
+    header "gaddar_native.h"
+    export *
+}

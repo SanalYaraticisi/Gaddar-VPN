@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A card: the theme's fill and edge, or a pane of glass (Glass.kt). -->
+<drawable xmlns:android="http://schemas.android.com/apk/res/android"
+    class="com.gaddar.app.CardDrawable"
+    android:radius="18dp" />

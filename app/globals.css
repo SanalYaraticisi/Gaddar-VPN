@@ -1,0 +1,1098 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Inter, shipped with the app (SIL Open Font License, app/fonts/Inter-OFL.txt)
+   so every system shows the same letters. */
+@font-face { font-family: 'Inter'; font-style: normal; font-display: swap; font-weight: 300 700;
+  src: url('./fonts/inter-cyrillic-ext-wght-normal.woff2') format('woff2-variations'), url('./fonts/inter-cyrillic-ext-wght-normal.woff2') format('woff2');
+  unicode-range: U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F; }
+@font-face { font-family: 'Inter'; font-style: normal; font-display: swap; font-weight: 300 700;
+  src: url('./fonts/inter-cyrillic-wght-normal.woff2') format('woff2-variations'), url('./fonts/inter-cyrillic-wght-normal.woff2') format('woff2');
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+@font-face { font-family: 'Inter'; font-style: normal; font-display: swap; font-weight: 300 700;
+  src: url('./fonts/inter-greek-wght-normal.woff2') format('woff2-variations'), url('./fonts/inter-greek-wght-normal.woff2') format('woff2');
+  unicode-range: U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF; }
+@font-face { font-family: 'Inter'; font-style: normal; font-display: swap; font-weight: 300 700;
+  src: url('./fonts/inter-vietnamese-wght-normal.woff2') format('woff2-variations'), url('./fonts/inter-vietnamese-wght-normal.woff2') format('woff2');
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB; }
+@font-face { font-family: 'Inter'; font-style: normal; font-display: swap; font-weight: 300 700;
+  src: url('./fonts/inter-latin-ext-wght-normal.woff2') format('woff2-variations'), url('./fonts/inter-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Inter'; font-style: normal; font-display: swap; font-weight: 300 700;
+  src: url('./fonts/inter-latin-wght-normal.woff2') format('woff2-variations'), url('./fonts/inter-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Gaddar design tokens — a calm "obsidian" security tool.
+   Cool blue-black depth, one confident cyan→blue accent reserved for the
+   protected state, quiet slate everywhere else. Every colour used by the UI
+   lives here; components only reference these variables.
+   ───────────────────────────────────────────────────────────────────────── */
+:root {
+  --bg:            #0b101b;
+  --bg-sunk:       #080c15;
+  --surface:       #111727;
+  /* What floats above everything else (menus, toasts, the tour card): never
+     see-through, whatever the surface style. */
+  --surface-pop:   #151c2d;
+  --surface-2:     #161e30;
+  --surface-hover: #1c2539;
+  --surface-press: #232d44;
+  --line:          rgba(140, 160, 200, 0.14);
+  --line-strong:   rgba(140, 160, 200, 0.25);
+
+  --text:          #e7ebf3;
+  --text-dim:      #9aa3b5;   /* ≈ 7.2:1 on --surface */
+  --text-faint:    #8892a6;   /* ≈ 5.6:1 on --surface (AA for small text) */
+
+  --accent:        #5b93ff;   /* ≈ 6.1:1 on --surface */
+  --accent-hover:  #76a6ff;
+  --accent-deep:   #2f6ad9;
+  --accent-soft:   rgba(91, 147, 255, 0.13);
+  --accent-line:   rgba(91, 147, 255, 0.40);
+  --on-accent:     #ffffff;   /* text on the solid buttons (--accent-solid) */
+  /* The filled buttons: deep enough for white text (4.9:1). */
+  --accent-solid:  #2f6ad9;
+  --accent-solid-hover: #3a77e8;
+
+  --ok:          #3ccf91;
+  --ok-soft:     rgba(60, 207, 145, 0.12);
+  --ok-line:     rgba(60, 207, 145, 0.32);
+  --warn:        #f2b44b;
+  --warn-hover:  #f5c46c;
+  --warn-soft:   rgba(242, 180, 75, 0.10);
+  --warn-line:   rgba(242, 180, 75, 0.32);
+  --on-warn:     #1a1200;
+  --danger:      #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.12);
+  --danger-line: rgba(248, 113, 113, 0.36);
+  --on-danger:   #ffffff;
+  --danger-solid:#dc2626;
+
+  --knob:        #ffffff;
+  --shadow-pop:  0 18px 48px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
+  --selection:   rgba(56, 189, 248, 0.32);
+  /* Windows and Linux draw their own caption buttons on a solid strip, and
+     Electron needs a concrete colour for it. Keeping it here means the strip
+     follows the theme instead of staying the one colour it was born with. */
+  --titlebar:    #111727;
+  /* The map (WorldMap.js): the sea is the page, the land a step above it. */
+  --map-sea:     #0b101b;
+  --map-land:    #1a2234;
+  --map-lit:     #35456a;
+  --map-border:  #0b101b;
+  --map-home-on:   #1b3a3c;
+  --map-home-warn: #4a3d22;
+  --map-home-off:  #27324a;
+  /* The floating tab bar and the orb: lifted off the page by a shadow that
+     reads on the theme's own background. */
+  --shadow-dock: 0 10px 30px rgba(0, 0, 0, 0.45), 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+  --shadow-orb:  0 14px 34px rgba(0, 0, 0, 0.5);
+  --shadow-soft: 0 8px 18px -12px rgba(0, 0, 0, 0.7);
+  --orb-edge:    rgba(255, 255, 255, 0.10);
+  --orb-shine:   rgba(255, 255, 255, 0.07);
+  --mark-shadow: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
+
+  --radius:    18px;
+  --radius-sm: 12px;
+  --radius-lg: 22px;
+
+  /* System fonts that cover every UI language on Windows, macOS and Linux:
+     Segoe UI (Latin, Cyrillic, Arabic script), Nirmala UI (Devanagari,
+     Bengali), Microsoft YaHei / Yu Gothic (CJK), then Apple and Noto. */
+  --font-sans: 'Inter', 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont,
+    'Nirmala UI', 'Microsoft YaHei UI', 'Microsoft YaHei', 'Yu Gothic UI', 'Meiryo UI',
+    'PingFang SC', 'Hiragino Sans', 'Kohinoor Bangla', 'Kohinoor Devanagari', 'Geeza Pro',
+    Roboto, 'Noto Sans', 'Noto Sans Arabic', 'Noto Sans Devanagari', 'Noto Sans Bengali',
+    'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', Consolas, 'SF Mono', Menlo, 'DejaVu Sans Mono', monospace;
+
+  color-scheme: dark;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Light.
+
+   The same design by day: the system's light look, or the one picked in
+   Settings → Appearance (Appearance.js sets data-theme). Same relationships
+   as the dark tokens; every text colour measured at 4.5:1 or more against
+   the background and the cards, and white on every solid accent.
+   ───────────────────────────────────────────────────────────────────────── */
+:root[data-theme="light"] {
+  --bg:            #f3f6fb;
+  --bg-sunk:       #eaeff7;
+  --surface:       #ffffff;
+  --surface-pop:   #ffffff;
+  --surface-2:     #f4f7fc;
+  --surface-hover: #ebf0f8;
+  --surface-press: #e1e8f3;
+  --line:          rgba(15, 30, 60, 0.09);
+  --line-strong:   rgba(15, 30, 60, 0.17);
+
+  --text:          #0b1220;
+  --text-dim:      #46536b;   /* ≈ 7.2:1 on --bg */
+  --text-faint:    #626e87;   /* ≈ 4.7:1 on --bg */
+
+  --accent:        #2a62cc;   /* ≈ 5.5:1 on white, white on it as well */
+  --accent-hover:  #3570e0;
+  --accent-deep:   #1d4ed8;
+  --accent-soft:   rgba(42, 98, 204, 0.10);
+  --accent-line:   rgba(42, 98, 204, 0.34);
+  --on-accent:     #ffffff;
+  --accent-solid:  #2a62cc;
+  --accent-solid-hover: #3570e0;
+
+  --ok:          #047857;
+  --ok-soft:     rgba(4, 120, 87, 0.10);
+  --ok-line:     rgba(4, 120, 87, 0.30);
+  --warn:        #b45309;
+  --warn-hover:  #c2610f;
+  --warn-soft:   rgba(180, 83, 9, 0.10);
+  --warn-line:   rgba(180, 83, 9, 0.32);
+  --on-warn:     #ffffff;
+  --danger:      #c8211f;
+  --danger-soft: rgba(200, 33, 31, 0.08);
+  --danger-line: rgba(200, 33, 31, 0.32);
+  --on-danger:   #ffffff;
+  --danger-solid:#c8211f;
+
+  --knob:        #ffffff;
+  --shadow-pop:  0 18px 44px rgba(15, 30, 60, 0.16), 0 2px 8px rgba(15, 30, 60, 0.08);
+  --shadow-dock: 0 10px 28px rgba(15, 30, 60, 0.12), 0 1px 2px rgba(15, 30, 60, 0.06);
+  --shadow-orb:  0 14px 32px rgba(15, 30, 60, 0.16);
+  --shadow-soft: 0 8px 18px -12px rgba(15, 30, 60, 0.35);
+  --orb-edge:    rgba(15, 30, 60, 0.08);
+  --orb-shine:   rgba(255, 255, 255, 0.9);
+  --mark-shadow: drop-shadow(0 4px 10px rgba(15, 30, 60, 0.18));
+  --selection:   rgba(42, 98, 204, 0.20);
+  --titlebar:    #ffffff;
+  --map-sea:     #eef2f8;
+  --map-land:    #d9e0ec;
+  --map-lit:     #b3c2dc;
+  --map-border:  #eef2f8;
+  --map-home-on:   #b6e3cf;
+  --map-home-warn: #f0d9b0;
+  --map-home-off:  #c5cfe0;
+
+  color-scheme: light;
+}
+
+/* Per-script font priorities so the right glyphs win (e.g. Japanese kanji
+   are not rendered with the Chinese font, Urdu/Persian use Arabic-script
+   UI fonts). */
+:lang(zh) { --font-sans: 'Microsoft YaHei UI', 'Microsoft YaHei', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Segoe UI', system-ui, sans-serif; }
+:lang(ja) { --font-sans: 'Yu Gothic UI', 'Meiryo UI', 'Meiryo', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK JP', 'Segoe UI', system-ui, sans-serif; }
+:lang(hi) { --font-sans: 'Nirmala UI', 'Kohinoor Devanagari', 'Devanagari Sangam MN', 'Noto Sans Devanagari', 'Segoe UI', system-ui, sans-serif; }
+:lang(bn) { --font-sans: 'Nirmala UI', 'Vrinda', 'Kohinoor Bangla', 'Bangla Sangam MN', 'Noto Sans Bengali', 'Segoe UI', system-ui, sans-serif; }
+:lang(ar), :lang(fa), :lang(ur), :lang(ps) {
+  --font-sans: 'Segoe UI Variable Text', 'Segoe UI', 'Geeza Pro', 'Noto Sans Arabic', Tahoma, system-ui, sans-serif;
+}
+:lang(he) { --font-sans: 'Segoe UI Variable Text', 'Segoe UI', 'Arial Hebrew', 'Noto Sans Hebrew', Arial, system-ui, sans-serif; }
+:lang(th) { --font-sans: 'Leelawadee UI', 'Leelawadee', 'Thonburi', 'Noto Sans Thai', 'Segoe UI', system-ui, sans-serif; }
+:lang(my) { --font-sans: 'Myanmar Text', 'Myanmar Sangam MN', 'Noto Sans Myanmar', 'Padauk', 'Segoe UI', system-ui, sans-serif; }
+/* Latin words (Gaddar, version numbers) in the system face; Ge'ez from
+   the first font that has it. */
+:lang(am) { --font-sans: 'Segoe UI Variable Text', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Ebrima', 'Nyala', 'Kefa', 'Noto Sans Ethiopic', 'Abyssinica SIL', system-ui, sans-serif; }
+
+/* Tailwind's preflight defaults borders/dividers to a light gray; use the
+   dark palette's hairline instead so `border-t` / `divide-y` match. */
+*, ::before, ::after { box-sizing: border-box; margin: 0; padding: 0; border-color: var(--line); }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  -webkit-text-size-adjust: 100%;
+}
+/* :lang() sets the variable on <html>; re-read it on body so it applies. */
+body { font-family: var(--font-sans); color: var(--text); background: var(--bg); }
+
+/* Scripts with tall stacked marks / no word spaces need a little more room. */
+:lang(hi) body, :lang(bn) body, :lang(ur) body { line-height: 1.6; }
+:lang(zh) body, :lang(ja) body { line-break: strict; word-break: normal; }
+/* Devanagari / Bengali / Urdu have tall vowel marks above and below the
+   line: relax the tight Tailwind leadings so marks are never clipped or
+   collide between lines (also inside truncate / line-clamp boxes). */
+:lang(hi) :is(.leading-none, .leading-tight, .leading-snug),
+:lang(bn) :is(.leading-none, .leading-tight, .leading-snug),
+:lang(ur) :is(.leading-none, .leading-tight, .leading-snug) { line-height: 1.55; }
+/* Burmese stacks its vowel signs and asat far above and below the line, and
+   the overflow of truncate and line-clamp boxes cut them off (the tabs, the
+   status badge, the tagline, dropdown values): words then read wrongly.
+   Thai and Amharic get a little more room too, and a single-line Arabic,
+   Persian, Pashto or Urdu value keeps the mark over a shadda. */
+:lang(my) body { line-height: 1.8; }
+:lang(my) :is(.leading-none, .leading-tight, .leading-snug, .leading-normal, .truncate) { line-height: 1.9; }
+:lang(th) body, :lang(am) body { line-height: 1.6; }
+:lang(th) :is(.leading-none, .leading-tight, .leading-snug, .truncate),
+:lang(am) :is(.leading-none, .leading-tight, .leading-snug, .truncate) { line-height: 1.6; }
+:lang(ar) .truncate, :lang(fa) .truncate, :lang(ps) .truncate, :lang(ur) .truncate { line-height: 1.7; }
+/* An element in another language (the language list's names) takes that
+   language's font: Japanese in a Japanese font, not a Chinese one. */
+[lang] { font-family: var(--font-sans); }
+
+::selection { background: var(--selection); color: var(--text); }
+
+button, [role='button'], [role='switch'], [role='option'] { cursor: pointer; user-select: none; -webkit-user-select: none; }
+button:disabled { cursor: default; }
+button { font: inherit; color: inherit; background: none; border: 0; text-align: inherit; }
+
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  letter-spacing: -0.01em;
+}
+.mono { font-family: var(--font-mono); font-size: 0.92em; }
+
+.shell {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(120% 60% at 50% -10%, rgba(37, 99, 235, 0.10), transparent 60%),
+    radial-gradient(90% 50% at 50% 115%, rgba(56, 189, 248, 0.06), transparent 60%),
+    var(--bg);
+  transition: opacity 0.18s ease;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.card-2 {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.drag    { -webkit-app-region: drag; }
+.no-drag { -webkit-app-region: no-drag; }
+
+/* ── scrollbars (all scrollable areas) ── */
+/* Visible enough to say there is more below (the long Settings page): the
+   line colour gave the thumb about 1.3:1. The standard properties are the
+   ones Chromium uses once they are set. */
+* { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--text-faint) 65%, transparent) transparent; }
+
+/* ── form controls ── */
+input, textarea, select {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface-2);
+  caret-color: var(--accent);
+}
+input::placeholder { color: var(--text-faint); opacity: 1; }
+.field {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+}
+.field:hover { border-color: var(--line-strong); }
+.field:focus, .field:focus-visible, .field[aria-expanded='true'] {
+  outline: none;
+  border-color: var(--accent-line);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+/* The keyboard's focus plainly seen; the soft glow stays for the mouse. */
+.field:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* Text boxes with an edge one can see, and an inside apart from the card
+   (the glass theme's was the same as around it). */
+input.field, textarea.field { border-color: var(--line-strong); background: color-mix(in srgb, var(--bg) 55%, var(--surface-2)); }
+
+/* ── focus ring for keyboard users ── */
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ── buttons ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 0;
+  text-align: center;
+  line-height: 1.25;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s, opacity 0.15s, transform 0.1s;
+}
+.btn:active:not(:disabled) { transform: scale(0.985); }
+.btn:disabled { opacity: 0.55; }
+.btn-primary { background: var(--accent-solid); color: var(--on-accent); border: 1px solid transparent; }
+.btn-primary:hover:not(:disabled) { background: var(--accent-solid-hover); }
+.btn-danger { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger-line); }
+.btn-danger:hover:not(:disabled) { background: rgba(248, 113, 113, 0.2); }
+.btn-warn { background: var(--warn); color: var(--on-warn); border: 1px solid transparent; }
+.btn-warn:hover:not(:disabled) { background: var(--warn-hover); }
+.btn-ghost { background: var(--surface-2); color: var(--text-dim); border: 1px solid var(--line); }
+.btn-ghost:hover:not(:disabled) { background: var(--surface-hover); color: var(--text); border-color: var(--line-strong); }
+
+.chip { background: var(--surface-2); color: var(--text-dim); border: 1px solid var(--line); transition: background-color 0.15s, color 0.15s, border-color 0.15s; }
+.chip:hover { background: var(--surface-hover); color: var(--text); }
+.chip[aria-pressed='true'] { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-line); }
+
+/* Settings' tabs (SettingsPanel.js): quiet until chosen, then the chips' accent. */
+.tab { background: transparent; color: var(--text-dim); border: 1px solid transparent; transition: background-color 0.15s, color 0.15s, border-color 0.15s; }
+.tab:hover { background: var(--surface-hover); color: var(--text); }
+.tab[aria-selected='true'] { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-line); }
+
+.shadow-soft { box-shadow: var(--shadow-soft); }
+.row-hover { transition: background-color 0.15s; }
+.row-hover:hover { background: var(--surface-hover); }
+
+/* title-bar window buttons */
+.win-btn { color: var(--text-faint); transition: background-color 0.12s, color 0.12s; }
+.win-btn:hover { background: var(--surface-hover); color: var(--text); }
+.win-btn:active { background: var(--surface-press); }
+.win-btn-close:hover { background: var(--danger-solid); color: var(--on-danger); }
+.win-btn:focus-visible { outline-offset: -2px; }
+
+/* bottom navigation: a capsule floating over the bottom edge, the same on
+   the phones and the Mac App Store app. */
+.dock { background: transparent; }
+.nav-capsule {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 32px;
+  box-shadow: var(--shadow-dock);
+  padding: 6px;
+  gap: 4px;
+}
+/* A tab: its icon over its name, 52px high, a round-ended pill (B). */
+.nav-btn { position: relative; color: var(--text-dim); height: 52px; border-radius: 26px; gap: 3px;
+  font-size: 11px; line-height: 1.15; transition: color 0.15s, background-color 0.15s; }
+.nav-btn:hover { color: var(--text); }
+/* The page shown: its icon in the accent, and nothing behind it. */
+.nav-btn[aria-current='page'] { color: var(--accent); }
+.nav-btn > * { position: relative; }
+.nav-btn:focus-visible { outline-offset: -2px; border-radius: 9999px; }
+
+/* switch */
+.switch-track { background: var(--surface-press); border: 1px solid var(--line-strong); transition: background-color 0.2s, border-color 0.2s; }
+.switch-track[data-on='true'] { background: var(--accent); border-color: transparent; }
+.switch-knob { background: var(--knob); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4); transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s; }
+/* On: the B design's dark knob on the accent (dark theme); light keeps white. */
+:root:not([data-theme='light']) .switch-track[data-on='true'] .switch-knob { background: var(--bg); box-shadow: none; }
+/* Unavailable: the label and the switch dimmed, the reason kept readable. */
+[role='switch']:disabled { cursor: default; }
+[role='switch']:disabled .switch-track { opacity: 0.45; }
+[role='switch']:disabled .toggle-label { opacity: 0.55; }
+
+/* dropdown listbox */
+.listbox {
+  background: var(--surface-pop);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-pop);
+}
+.option { color: var(--text); transition: background-color 0.1s; }
+.option[data-active='true'] { background: var(--surface-hover); box-shadow: inset 0 0 0 1px var(--accent-line); }
+.option[aria-selected='true'] { color: var(--accent); }
+
+/* Text inside narrow containers: wrap long words (German compounds, URLs). */
+.wrap-anywhere { overflow-wrap: anywhere; word-break: normal; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.rise { animation: rise 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+/* Glass: a screen comes in at once. While a fade runs, everything inside it
+   is drawn apart from the window (opacity below 1), so the glass has
+   nothing behind it to blur: for that moment every panel looked like the
+   plain look, then turned back into glass, on every tab change. */
+:root[data-surface="glass"] main.rise { animation: none; }
+
+@keyframes pop {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to   { opacity: 1; transform: none; }
+}
+.pop { animation: pop 0.14s ease-out; }
+
+@keyframes halo {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50%      { opacity: 0.95; transform: scale(1.03); }
+}
+.halo { animation: halo 3.4s ease-in-out infinite; }
+
+/* One notice at a time above the content: the first that renders
+   (app/page.js puts them in order). The others keep listening, out of
+   sight, and come up when it goes. */
+.notices > :not(:first-child) { display: none; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin { animation: spin 0.9s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise, .halo, .pop { animation: none; }
+  .spin { animation-duration: 2.4s; }
+}
+
+/* "A Gaddar product" footer link */
+.footer-link { text-decoration: none; border-radius: 4px; transition: color 120ms ease; }
+.footer-link:hover { color: var(--accent) !important; text-decoration: underline; text-underline-offset: 2px; }
+.footer-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* "Online now" pulse */
+@keyframes live-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+.live-dot { animation: live-pulse 2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
+
+/* The box in the middle of the window (components/Popup.js). Under the title
+   bar, so that the window can be moved and closed over it. */
+.popup-over { position: fixed; inset: 37px 0 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.popup {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(27rem, 100%);
+  max-height: 100%;
+  border: 1px solid var(--line-strong);
+  border-radius: 18px;
+  background: var(--surface-pop);
+  box-shadow: var(--shadow-pop);
+}
+.popup-head { display: flex; align-items: center; gap: 12px; padding: 18px 20px 0; }
+.popup-icon { display: flex; width: 38px; height: 38px; flex: none; align-items: center; justify-content: center; border-radius: 12px; background: var(--accent-soft); color: var(--accent); }
+.popup-title { min-width: 0; font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--text); }
+.popup-body { min-height: 3.2em; overflow-y: auto; padding: 12px 20px 2px; font-size: 13.5px; line-height: 1.5; color: var(--text-dim); outline: none; }
+.popup-body:last-child { padding-bottom: 22px; }
+.popup-actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 20px 18px; }
+.popup-btn { flex: 1 1 auto; min-width: min(100%, 8.5rem); max-width: 100%; padding: 9px 14px; border-radius: 11px; font-size: 13.5px; }
+@media (max-height: 420px) { .popup-over { padding: 8px; } .popup-head { padding-top: 12px; } .popup-actions { padding: 10px 20px 12px; } }
+
+/* First-run tour: the dimmed area around the control being pointed at. */
+.tour-dim {
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  backdrop-filter: blur(2px);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Accent colours.
+
+   Only the accent family is swappable; the greys, the status colours and the
+   contrast ratios stay exactly as they were, so no choice here can produce
+   unreadable text. Each set keeps the same relationships as the default:
+   a bright primary, a lighter hover, a deeper shade for gradients, a 12%
+   wash, a 38% line, and a near-black ink for text that sits on the solid
+   colour.
+   ───────────────────────────────────────────────────────────────────────── */
+:root[data-accent] { --accent-solid: var(--accent); --accent-solid-hover: var(--accent-hover); }
+:root[data-accent="violet"] {
+  --accent: #a78bfa; --accent-hover: #c0aafc; --accent-deep: #7c3aed;
+  --accent-soft: rgba(167, 139, 250, 0.14); --accent-line: rgba(167, 139, 250, 0.38);
+  --on-accent: #140a26; --selection: rgba(167, 139, 250, 0.32);
+}
+:root[data-accent="emerald"] {
+  --accent: #34d399; --accent-hover: #5ee0b0; --accent-deep: #059669;
+  --accent-soft: rgba(52, 211, 153, 0.14); --accent-line: rgba(52, 211, 153, 0.38);
+  --on-accent: #022c1c; --selection: rgba(52, 211, 153, 0.32);
+}
+:root[data-accent="amber"] {
+  --accent: #fbbf24; --accent-hover: #fcd34d; --accent-deep: #d97706;
+  --accent-soft: rgba(251, 191, 36, 0.14); --accent-line: rgba(251, 191, 36, 0.38);
+  --on-accent: #231704; --selection: rgba(251, 191, 36, 0.30);
+}
+:root[data-accent="rose"] {
+  --accent: #fb7185; --accent-hover: #fda4af; --accent-deep: #e11d48;
+  --accent-soft: rgba(251, 113, 133, 0.14); --accent-line: rgba(251, 113, 133, 0.38);
+  --on-accent: #2a0710; --selection: rgba(251, 113, 133, 0.30);
+}
+:root[data-accent="pink"] {
+  --accent: #f472b6; --accent-hover: #f9a8d4; --accent-deep: #db2777;
+  --accent-soft: rgba(244, 114, 182, 0.14); --accent-line: rgba(244, 114, 182, 0.38);
+  --on-accent: #2a0518; --selection: rgba(244, 114, 182, 0.30);
+}
+:root[data-accent="teal"] {
+  --accent: #2dd4bf; --accent-hover: #5eead4; --accent-deep: #0d9488;
+  --accent-soft: rgba(45, 212, 191, 0.14); --accent-line: rgba(45, 212, 191, 0.38);
+  --on-accent: #032b27; --selection: rgba(45, 212, 191, 0.32);
+}
+:root[data-accent="indigo"] {
+  --accent: #818cf8; --accent-hover: #a5b4fc; --accent-deep: #4f46e5;
+  --accent-soft: rgba(129, 140, 248, 0.14); --accent-line: rgba(129, 140, 248, 0.38);
+  --on-accent: #0c1030; --selection: rgba(129, 140, 248, 0.32);
+}
+/* What says "protected" (the shield, its heading, Start) keeps a colour of
+   its own: with the amber, rose or pink accent it was the warning or the
+   danger colour, and someone who knows nothing read a red or amber
+   "Protected" as a problem. Those three leave it in the brand blue. */
+:root { --state: var(--accent); --state-hover: var(--accent-hover); --state-deep: var(--accent-deep); --state-soft: var(--accent-soft); --state-line: var(--accent-line); --on-state: var(--on-accent); }
+:root[data-accent="amber"], :root[data-accent="rose"], :root[data-accent="pink"] {
+  --state: #38bdf8; --state-hover: #5ccafa; --state-deep: #2563eb; --state-soft: rgba(56, 189, 248, 0.12); --state-line: rgba(56, 189, 248, 0.38); --on-state: #06111d;
+}
+.btn-state { background: var(--state); color: var(--on-state); border: 1px solid transparent; }
+.btn-state:hover:not(:disabled) { background: var(--state-hover); }
+:root[data-accent="lime"] {
+  --accent: #a3e635; --accent-hover: #bef264; --accent-deep: #65a30d;
+  --accent-soft: rgba(163, 230, 53, 0.14); --accent-line: rgba(163, 230, 53, 0.38);
+  --on-accent: #16210a; --selection: rgba(163, 230, 53, 0.28);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Liquid glass (2.7.13, made anew in 2.7.18): the world map lies under the
+   whole window, and the menu, the site list, the strip and every card are
+   panes of glass floating over it. What makes it glass is what is seen
+   through it, blurred and a little brighter: a pane over a plain colour was
+   only a grey box, so nothing here lies over a plain colour any more.
+
+   Rules, so that it stays whole:
+   - One blur deep. A pane inside a pane (a tile, a field, a button in a
+     card) is a lighter film without a blur of its own: engines blur only
+     what the outer pane holds, which showed as patches.
+   - One rim. The edge is the border alone, with the light from above inside
+     it; a border and a lit line side by side looked like two frames.
+   - Nothing is cut: panes float inside the window with a gap all around,
+     and a page gets room at the bottom only where the bar is at the bottom.
+   - Text on the glass keeps 4.5:1; menus and toasts over other text stay
+     solid (--surface-pop).
+   ───────────────────────────────────────────────────────────────────────── */
+:root[data-surface="glass"] {
+  --surface:       rgba(255, 255, 255, 0.07);
+  --surface-2:     rgba(255, 255, 255, 0.06);
+  --surface-pop:   color-mix(in oklab, var(--accent-deep) 6%, #0f1422);
+  --surface-hover: rgba(255, 255, 255, 0.11);
+  --surface-press: rgba(255, 255, 255, 0.16);
+  --line:          rgba(255, 255, 255, 0.10);
+  --line-strong:   rgba(255, 255, 255, 0.20);
+  --bg-sunk:       rgba(0, 0, 0, 0.18);
+  --glass-gap:     12px;
+  --glass-radius:  20px;
+  --glass-filter:  blur(22px) saturate(170%) brightness(1.08);
+  --glass-fill:    linear-gradient(160deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.055) 38%, rgba(255, 255, 255, 0.075) 100%), rgba(16, 23, 40, 0.46);
+  --glass-film:    rgba(255, 255, 255, 0.065);
+  --glass-edge:    rgba(255, 255, 255, 0.16);
+  --glass-shine:   inset 0 1px 0 0 rgba(255, 255, 255, 0.20), inset 0 0 18px 0 rgba(255, 255, 255, 0.045);
+  --glass-depth:   0 10px 30px rgba(0, 0, 0, 0.28), 0 1px 4px rgba(0, 0, 0, 0.20);
+  /* The strip at the very top (window buttons) is chrome: Windows and Linux
+     paint it behind their caption buttons too (Appearance sends it). */
+  --titlebar:      #0b101b;
+}
+:root[data-theme="light"][data-surface="glass"] {
+  --surface:       rgba(255, 255, 255, 0.55);
+  --surface-2:     rgba(255, 255, 255, 0.50);
+  --surface-pop:   #ffffff;
+  --surface-hover: rgba(255, 255, 255, 0.80);
+  --surface-press: rgba(255, 255, 255, 0.92);
+  --line:          rgba(15, 30, 60, 0.10);
+  --line-strong:   rgba(15, 30, 60, 0.18);
+  --bg-sunk:       rgba(15, 30, 60, 0.04);
+  --glass-filter:  blur(22px) saturate(160%);
+  --glass-fill:    linear-gradient(160deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.50) 45%, rgba(255, 255, 255, 0.60) 100%);
+  --glass-film:    rgba(255, 255, 255, 0.55);
+  --glass-edge:    rgba(255, 255, 255, 0.92);
+  --glass-shine:   inset 0 1px 0 0 #ffffff, 0 0 0 1px rgba(15, 30, 60, 0.05);
+  --glass-depth:   0 10px 28px rgba(15, 30, 60, 0.12), 0 1px 3px rgba(15, 30, 60, 0.08);
+  --titlebar:      #eef2f8;
+}
+
+/* Under everything: the map (page.js GlassBackdrop), quiet behind text. */
+:root[data-surface="glass"] .shell { background: var(--map-sea) !important; }
+.glass-back { display: none; }
+:root[data-surface="glass"] .glass-back { display: block; position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.glass-back > .wm { position: absolute; inset: 0; }
+:root[data-surface="glass"] .app-body { position: relative; z-index: 1; }
+:root[data-surface="glass"] .title-bar { position: relative; z-index: 2; }
+
+/* A pane. */
+:root[data-surface="glass"] :is(.b-card, .card, .rail, .sites-panel, .pp-strip, .nav-capsule) {
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-edge);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  box-shadow: var(--glass-shine), var(--glass-depth);
+}
+:root[data-surface="glass"] :is(.b-card, .card) { border-radius: var(--glass-radius); }
+/* Buttons, fields and choices straight on the page: glass as well. */
+:root[data-surface="glass"] :is(.b-search, .b-btn-outline, .b-seg, .btn-ghost, .b-pill, .quick-chip) {
+  background: var(--glass-fill);
+  border-color: var(--glass-edge);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+}
+:root[data-surface="glass"] .quick-chip { box-shadow: inset 0 0 0 1px var(--glass-edge); }
+:root[data-surface="glass"] .quick-chip[aria-checked='true'] { background: linear-gradient(var(--accent-soft), var(--accent-soft)), var(--glass-fill); box-shadow: inset 0 0 0 1px var(--accent-line); }
+:root[data-surface="glass"] .b-pill[aria-pressed='true'] { background: var(--text); border-color: var(--text); }
+:root[data-surface="glass"] :is(.b-btn-outline, .b-search, .btn-ghost:not(:disabled)):hover { background: linear-gradient(var(--surface-hover), var(--surface-hover)), var(--glass-fill); }
+/* The small tiles that stand on the page by themselves are cards too... */
+:root[data-surface="glass"] .card-2 {
+  background: var(--glass-fill); border: 1px solid var(--glass-edge); border-radius: 16px;
+  -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter);
+  box-shadow: var(--glass-shine), var(--glass-depth);
+}
+/* ...and inside a pane everything is one film: no blur, no shadow. */
+:root[data-surface="glass"] :is(.b-card, .card, .card-2, .rail, .sites-panel, .pp-strip) :is(.b-card, .card, .card-2, .b-search, .b-btn-outline, .b-seg, .btn-ghost, .b-pill:not([aria-pressed='true']), .sites-search, .seg, .auto-row) {
+  background: var(--glass-film);
+  border-color: var(--line);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+:root[data-surface="glass"] :is(.b-card, .card, .card-2, .sites-panel) :is(.b-btn-outline, .btn-ghost:not(:disabled), .auto-row, .site-row):hover { background: var(--surface-hover); }
+:root[data-surface="glass"] :is(.sites-search, .seg) { background: var(--bg-sunk) !important; }
+:root[data-surface="glass"] :is(.b-seg > button[aria-checked='true'], .seg > button[aria-selected='true']) {
+  background: var(--surface-press);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
+}
+:root[data-surface="glass"] input.field, :root[data-surface="glass"] textarea.field { background: var(--bg-sunk); }
+
+/* The menu and the site list float over the map, a gap all around them. */
+:root[data-surface="glass"] .rail {
+  position: absolute; z-index: 5; inset-block: var(--glass-gap); inset-inline-end: var(--glass-gap);
+  border-radius: 24px; padding: 8px 0;
+}
+:root[data-surface="glass"] .rail-btn { border-radius: 16px; }
+:root[data-surface="glass"] .mode-dot { border-color: transparent; background-clip: padding-box; }
+:root[data-surface="glass"] [data-nav="rail"] .app-col { padding-inline-end: calc(84px + var(--glass-gap) * 2); }
+:root[data-surface="glass"] [data-nav="rail"][data-tab="control"] .app-col { padding-inline-end: 0; }
+:root[data-surface="glass"] [data-nav="rail"][data-tab="control"] .notices { padding-inline-end: calc(100px + var(--glass-gap)); }
+:root[data-surface="glass"] .pp { position: relative; }
+:root[data-surface="glass"] .sites-panel {
+  position: absolute; z-index: 3; inset-block: var(--glass-gap); inset-inline-start: var(--glass-gap); width: 292px;
+  border-radius: 24px; padding: 14px 10px 6px;
+}
+:root[data-surface="glass"] .pp-main { padding-inline: calc(292px + var(--glass-gap) * 2) calc(84px + var(--glass-gap) * 2); padding-bottom: var(--glass-gap); }
+:root[data-surface="glass"] [data-nav="rail"] .pm { padding-inline-end: calc(84px + var(--glass-gap) * 2); }
+:root[data-surface="glass"] .pp-strip { border-radius: 20px; }
+
+/* Settings' sections down the side of a wide window: a pane of their own. */
+@media (min-width: 900px) {
+  :root[data-surface="glass"] .settings-page > .b-tabs {
+    background: var(--glass-fill); border: 1px solid var(--glass-edge); border-radius: var(--glass-radius); padding: 6px;
+    -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); box-shadow: var(--glass-shine), var(--glass-depth);
+  }
+  :root[data-surface="glass"] .settings-page > .b-tabs .b-tab { border-radius: 14px; }
+  :root[data-surface="glass"] .settings-page > .b-tabs .b-tab[aria-selected='true'] { background: var(--surface-press); box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.16); }
+}
+
+/* A narrow window: the bar at the bottom floats over the page, which goes on
+   under it; what scrolls there fades into a blur toward the edge. */
+:root[data-surface="glass"] .dock { position: absolute; inset-inline: 0; bottom: 0; z-index: 20; }
+:root[data-surface="glass"] .dock::before {
+  content: ''; position: absolute; inset: -24px 0 0 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(to top, var(--map-sea) 40%, transparent);
+}
+:root[data-surface="glass"] [data-tab="control"] .dock::before { display: none; }
+:root[data-surface="glass"] [data-nav="dock"] main#main:not(.main-full) { padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
+:root[data-surface="glass"] [data-nav="dock"] .pm { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+:root[data-surface="glass"] .b-tabs[data-stuck] { background: color-mix(in srgb, var(--map-sea) 90%, transparent); }
+
+/* Filled buttons: the colour through glass, a lit top edge, no glow band. */
+:root[data-surface="glass"] .btn-primary {
+  background: linear-gradient(180deg, color-mix(in oklab, var(--accent-solid) 88%, white 12%), var(--accent-solid));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30);
+}
+:root[data-surface="glass"] .btn-state {
+  background: linear-gradient(180deg, color-mix(in oklab, var(--state-hover) 92%, white 8%), var(--state));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30);
+}
+:root[data-theme="light"] .shell {
+  background:
+    radial-gradient(120% 60% at 50% -10%, rgba(2, 112, 173, 0.07), transparent 60%),
+    var(--bg);
+}
+
+/* Each accent by day: the same family, deep enough for white text on it and
+   for its own text on white (4.5:1 or more). */
+:root[data-theme="light"][data-accent="violet"]  { --accent: #7c3aed; --accent-hover: #8b5cf6; --accent-deep: #6d28d9; --accent-soft: rgba(124, 58, 237, 0.10); --accent-line: rgba(124, 58, 237, 0.34); --on-accent: #fff; --selection: rgba(124, 58, 237, 0.20); }
+:root[data-theme="light"][data-accent="emerald"] { --accent: #047857; --accent-hover: #059669; --accent-deep: #065f46; --accent-soft: rgba(4, 120, 87, 0.10); --accent-line: rgba(4, 120, 87, 0.34); --on-accent: #fff; --selection: rgba(4, 120, 87, 0.20); }
+:root[data-theme="light"][data-accent="amber"]   { --accent: #b45309; --accent-hover: #c2610f; --accent-deep: #92400e; --accent-soft: rgba(180, 83, 9, 0.10); --accent-line: rgba(180, 83, 9, 0.34); --on-accent: #fff; --selection: rgba(180, 83, 9, 0.18); }
+:root[data-theme="light"][data-accent="rose"]    { --accent: #cf1b45; --accent-hover: #e11d48; --accent-deep: #9f1239; --accent-soft: rgba(207, 27, 69, 0.09); --accent-line: rgba(207, 27, 69, 0.32); --on-accent: #fff; --selection: rgba(207, 27, 69, 0.18); }
+:root[data-theme="light"][data-accent="pink"]    { --accent: #c0267a; --accent-hover: #db2777; --accent-deep: #9d174d; --accent-soft: rgba(192, 38, 122, 0.09); --accent-line: rgba(192, 38, 122, 0.32); --on-accent: #fff; --selection: rgba(192, 38, 122, 0.18); }
+:root[data-theme="light"][data-accent="teal"]    { --accent: #0f766e; --accent-hover: #0d9488; --accent-deep: #115e59; --accent-soft: rgba(15, 118, 110, 0.10); --accent-line: rgba(15, 118, 110, 0.34); --on-accent: #fff; --selection: rgba(15, 118, 110, 0.20); }
+:root[data-theme="light"][data-accent="indigo"]  { --accent: #4f46e5; --accent-hover: #6366f1; --accent-deep: #3730a3; --accent-soft: rgba(79, 70, 229, 0.10); --accent-line: rgba(79, 70, 229, 0.34); --on-accent: #fff; --selection: rgba(79, 70, 229, 0.20); }
+:root[data-theme="light"][data-accent="lime"]    { --accent: #4d7c0f; --accent-hover: #5b8f14; --accent-deep: #3f6212; --accent-soft: rgba(77, 124, 15, 0.10); --accent-line: rgba(77, 124, 15, 0.34); --on-accent: #fff; --selection: rgba(77, 124, 15, 0.20); }
+:root[data-theme="light"][data-accent="amber"], :root[data-theme="light"][data-accent="rose"], :root[data-theme="light"][data-accent="pink"] {
+  --state: #0270ad; --state-hover: #0383c9; --state-deep: #1d4ed8; --state-soft: rgba(2, 112, 173, 0.10); --state-line: rgba(2, 112, 173, 0.34); --on-state: #fff;
+}
+
+/* Someone who asked for less transparency gets the colour without the cost. */
+/* A Windows Contrast theme (forced colours) paints every background in the
+ * theme's own colour: dots and bars drawn with a background colour alone
+ * (the status dot, the onboarding steps) vanished. They keep a mark in the
+ * theme's text colour. */
+@media (forced-colors: active) {
+  .forced-mark { forced-color-adjust: none; background: CanvasText !important; border-color: Canvas !important; }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root[data-surface="glass"] {
+    --surface: #141b2c; --surface-2: #121829; --bg-sunk: #0a0e18;
+    --glass-fill: #141b2c; --glass-film: #1a2236; --glass-filter: none;
+  }
+  :root[data-theme="light"][data-surface="glass"] {
+    --surface: #ffffff; --surface-2: #f4f7fc; --bg-sunk: #eaeff7;
+    --glass-fill: #ffffff; --glass-film: #f4f7fc; --glass-filter: none;
+  }
+}
+
+/* ── Windows contrast themes (forced colours) ──
+   State carried by background colours alone vanished: every switch the
+   same empty pill, the accent swatches blank, the current tab like the
+   others, the status and log dots gone. Drawn with the theme's own
+   colours instead. */
+@media (forced-colors: active) {
+  .switch-track { forced-color-adjust: none; background: Canvas; border-color: CanvasText; }
+  .switch-track[data-on='true'] { background: Highlight; border-color: Highlight; }
+  .switch-knob { forced-color-adjust: none; background: CanvasText; box-shadow: none; }
+  .switch-track[data-on='true'] .switch-knob { background: HighlightText; }
+  .nav-btn[aria-current='page']::before { forced-color-adjust: none; background: transparent; border: 2px solid Highlight; }
+  .nav-capsule { border-color: CanvasText; }
+  .option[data-active='true'] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  .swatch, .dot { forced-color-adjust: none; border: 1px solid CanvasText; }
+  .swatch[aria-pressed='true'] { outline: 2px solid Highlight; outline-offset: 2px; }
+}
+
+/* ── Windows 7 and 8 (the legacy build, Electron 22 = Chromium 108) ──
+   color-mix() came in Chromium 111. Where it is missing, a declaration that
+   uses it with var() still parses, then turns into nothing when computed: a
+   button without its fill, a field without its inside. Plain colours stand in
+   there; where color-mix() is known this whole block is skipped, so the
+   current build looks exactly as above. */
+@supports not (color: color-mix(in srgb, red, blue)) {
+  * { scrollbar-color: var(--text-faint) transparent; }
+  input.field, textarea.field { background: var(--surface-2); }
+  .tour-dim { background: rgba(8, 11, 18, 0.78); }
+  /* That build draws on the processor, where a blur under every pane is
+     slow: nearly solid panes there, the same shapes and edges. */
+  :root[data-surface="glass"] {
+    --surface-pop: #121a2c; --glass-filter: none;
+    --glass-fill: linear-gradient(160deg, rgba(34, 44, 68, 0.95) 0%, rgba(20, 28, 48, 0.95) 100%);
+  }
+  :root[data-theme="light"][data-surface="glass"] {
+    --surface-pop: #ffffff; --glass-filter: none;
+    --glass-fill: linear-gradient(160deg, rgba(255, 255, 255, 0.97) 0%, rgba(250, 252, 255, 0.94) 100%);
+  }
+  :root[data-theme="light"] .tour-dim { background: rgba(243, 246, 251, 0.8); }
+  :root[data-surface="glass"] .btn-primary {
+    background: linear-gradient(180deg, var(--accent-solid-hover), var(--accent-solid));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  }
+  :root[data-surface="glass"] .btn-state {
+    background: linear-gradient(180deg, var(--state-hover), var(--state));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  }
+}
+
+/* Caption buttons the Tauri build draws on Windows and Linux (TitleBar.js),
+ * as the system draws them in the Electron build. */
+.caption-btn { color: var(--text-dim); background: transparent; transition: background-color 80ms linear; }
+.caption-btn:hover { background: color-mix(in srgb, var(--text-dim) 16%, transparent); }
+.caption-btn:active { background: color-mix(in srgb, var(--text-dim) 26%, transparent); }
+.caption-close:hover { background: #c42b1c; color: #fff; }
+.caption-close:active { background: #b22a1c; color: #fff; }
+@media (forced-colors: active) {
+  .caption-btn { color: CanvasText; }
+  .caption-btn:hover, .caption-close:hover { background: Highlight; color: HighlightText; }
+}
+
+/* ── The B design ("Night glass", 2.7.11): the same on every screen size,
+   the phones and the Mac App Store app included. ─────────────────────── */
+.b-page { gap: 22px; padding: 26px 4px 16px; }
+.b-title-sm { margin: 0; font-size: 16px; font-weight: 400; line-height: 1.25; color: var(--text); }
+.b-title { margin: 0; font-size: 30px; font-weight: 700; line-height: 1.15; letter-spacing: -0.022em; color: var(--text); }
+.b-state { margin: 0; font-size: 32px; font-weight: 650; line-height: 1.12; letter-spacing: -0.025em; }
+/* Inter's open digits on the large type and the numbers (easier to tell
+   apart at a glance), with the tighter tracking above. */
+:is(.b-title, .b-state, .b-stat) { font-feature-settings: 'ss01'; }
+.b-net { padding: 4px 10px; border-radius: 9999px; background: var(--surface-2); border: 1px solid var(--line); max-width: 100%; }
+/* The round button and the light around it. */
+.b-halo { width: 208px; height: 208px; border-radius: 9999px; flex: none;
+  background: radial-gradient(circle, color-mix(in srgb, var(--state) 16%, transparent) 0%, color-mix(in srgb, var(--state) 3%, transparent) 60%, transparent 72%);
+  transition: opacity 0.3s; }
+.b-halo[data-look='off'] { background: radial-gradient(circle, color-mix(in srgb, var(--text-faint) 8%, transparent) 0%, transparent 70%); }
+.b-halo[data-look='warn'] { background: radial-gradient(circle, color-mix(in srgb, var(--warn) 16%, transparent) 0%, color-mix(in srgb, var(--warn) 3%, transparent) 60%, transparent 72%); }
+.b-orb { width: 140px; height: 140px; border-radius: 9999px; background: var(--surface); cursor: pointer;
+  color: var(--state); border: 1px solid color-mix(in srgb, var(--state) 50%, transparent);
+  box-shadow: 0 0 48px color-mix(in srgb, var(--state) 22%, transparent);
+  transition: transform 0.15s, box-shadow 0.3s, color 0.3s, border-color 0.3s; }
+.b-orb:hover:not(:disabled) { transform: scale(1.03); }
+.b-orb:active:not(:disabled) { transform: scale(0.97); }
+.b-orb:disabled { cursor: default; }
+.b-orb[data-look='off'] { color: var(--text-dim); border-color: var(--line-strong); box-shadow: var(--shadow-soft); }
+.b-orb[data-look='busy'] { color: var(--text-dim); border-color: var(--line-strong); box-shadow: none; }
+.b-orb[data-look='warn'] { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 50%, transparent); box-shadow: 0 0 48px color-mix(in srgb, var(--warn) 22%, transparent); }
+.b-orb:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.b-orb-label { font-size: 13px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; min-height: 1em; }
+/* A mode: on filled, off outlined. */
+.b-chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 16px; font-size: 12px; line-height: 1.2;
+  background: var(--accent-soft); color: var(--accent); max-width: 100%; }
+.b-chip[data-on='0'] { background: transparent; color: var(--text-dim); box-shadow: inset 0 0 0 1px var(--line-strong); }
+/* A card: the event, a group of settings, a list. */
+.b-card { border-radius: 18px; background: var(--surface); border: 1px solid var(--line); }
+.b-tick { background: var(--accent-soft); color: var(--accent); }
+/* A short window: the circle smaller, never hidden (it is the button). */
+@media (max-height: 640px) {
+  .b-page { gap: 16px; padding-top: 16px; }
+  .b-halo { width: 150px; height: 150px; }
+  .b-orb { width: 104px; height: 104px; }
+  .b-state { font-size: 26px; }
+  .b-title { font-size: 26px; }
+}
+
+/* The Protection page: the button, the state and what it did sit in the
+   middle of the window, not stuck under the title with the rest empty; in
+   one column no wider than a phone's, the button larger when the window
+   has room for it. */
+.power-panel > :not(:first-child) { width: 100%; max-width: 520px; margin-inline: auto; }
+.power-panel > :nth-child(2) { margin-top: auto; }
+.power-panel::after { content: ''; flex: none; margin-top: auto; }
+@media (min-height: 700px) and (min-width: 640px) {
+  .power-panel .b-halo { width: 260px; height: 260px; }
+  .power-panel .b-orb { width: 176px; height: 176px; }
+  .power-panel .b-orb svg { width: 52px; height: 52px; }
+  .power-panel .b-orb-label { font-size: 15px; }
+  .power-panel .b-state { font-size: 38px; }
+  .power-panel [data-home-tiles] { padding: 20px 16px; }
+  .power-panel [data-home-tiles] .b-stat { font-size: 20px; }
+  .power-panel [data-home-tiles] .b-stat + span { font-size: 13px; }
+}
+
+/* Lists (Statistics, Settings, Logs): the B design's title row and cards. */
+.b-page-list { gap: 14px; padding: 20px 4px 16px; }
+.b-stat { font-size: 16px; line-height: 1.3; color: var(--text); font-variant-numeric: tabular-nums; }
+.b-seg { display: flex; flex: none; padding: 3px; border-radius: 16px; background: var(--surface-2); border: 1px solid var(--line); }
+.b-seg > button { flex: 1; min-width: 54px; padding: 7px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; color: var(--text-dim); white-space: nowrap; transition: background 120ms ease, color 120ms ease; }
+.b-seg > button:hover { color: var(--text); }
+.b-seg > button[aria-checked='true'] { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12); }
+.b-bar { border-radius: 8px 8px 2px 2px; background: var(--accent-soft); transition: height 300ms ease; }
+.b-bar[data-now='1'] { background: var(--accent); }
+.b-btn-outline { border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); transition: background 120ms ease; }
+.b-btn-outline:hover { background: var(--surface-hover); }
+.b-search { border-radius: 14px; border: 1px solid var(--line); background: var(--surface); }
+.b-search:focus-within { border-color: var(--accent); }
+.b-pill { padding: 6px 12px; border-radius: 14px; border: 1px solid var(--line); font-size: 12px; font-weight: 600; color: var(--text-dim); transition: background 120ms ease, color 120ms ease; }
+.b-pill:hover { color: var(--text); }
+.b-pill[aria-pressed='true'] { background: var(--text); border-color: var(--text); color: var(--bg); }
+/* Settings: the B design's underlined tabs, and groups of rows in one card. */
+.b-tabs { border-bottom: 1px solid var(--line); padding-top: 2px; }
+/* It stays on top while the page scrolls under it. Only then (SettingsPanel
+   sets data-stuck once the title has gone under it) does it get a ground:
+   the page's own colour, a little see-through and blurred, in the glass look
+   too (bare blur there smeared the glass cards under it into a blotchy band).
+   Before, the blurred ground was there all the time, a band of another shade
+   over the window's backdrop behind the tabs, flickering while a screen came in. */
+.b-tabs[data-stuck] { background: color-mix(in srgb, var(--bg) 86%, transparent);
+  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+.b-tab { position: relative; padding: 8px 0 10px; color: var(--text-dim); transition: color 120ms ease; }
+.b-tab:hover { color: var(--text); }
+.b-tab[aria-selected='true'] { color: var(--text); }
+.b-tab[aria-selected='true']::after { content: ''; position: absolute; inset-inline: 0; bottom: -1px; height: 2px; border-radius: 2px; background: var(--accent); }
+.b-group { overflow: hidden; }
+/* Its rows reach the card's edges: a hovered first or last row fills the
+   card up to its rounded border, not leaving the card's 6px band above or
+   below it empty (Section's py-1.5; full-width rows are -mx-4). */
+.b-group > .-mx-4:first-child,
+.b-group > .divide-y:first-child > .-mx-4:first-child { margin-top: -6px; }
+.b-group > .-mx-4:last-child,
+.b-group > .divide-y:last-child > .-mx-4:last-child { margin-bottom: -6px; }
+.b-row { padding: 12px 16px; min-height: 46px; }
+/* All of them in sight at any width: a narrow window breaks their words
+   onto two lines. */
+@media (max-width: 899px) { .b-tab { flex: 0 1 auto; min-width: min-content; text-align: start; line-height: 1.25; } }
+
+/* ── The map design (2.7.15): the pages down the right side, the map with
+   the site list on the Protection screen, the Routes page. Calm, one blue
+   for what can be pressed, green for protected, amber for not. ────────── */
+.app-body { flex: 1; min-height: 0; display: flex; }
+.app-col { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.app-col > .notices { padding-inline: 16px; }
+.app-col > .notices:not(:empty) { padding-bottom: 8px; }
+
+.b-card { border-radius: 12px; }
+.b-title { font-size: 24px; font-weight: 650; letter-spacing: -0.015em; }
+.b-page { padding-top: 22px; }
+.b-page-list { padding-top: 22px; }
+@media (max-height: 640px) { .b-title { font-size: 22px; } }
+
+/* The rail: pages (an icon over its name), a line, the quick switches. */
+.rail { width: 84px; flex: none; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 10px 0; border-inline-start: 1px solid var(--line); background: var(--surface); overflow-y: auto; scrollbar-width: none; }
+.rail::-webkit-scrollbar { display: none; }
+.rail-btn { position: relative; width: 74px; min-height: 56px; flex: none; border-radius: 10px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 4px; padding: 6px 2px; color: var(--text-dim); transition: background-color 0.12s, color 0.12s; }
+.rail-btn:hover:not(:disabled) { color: var(--text); }
+.rail-btn[aria-current='page'] { color: var(--text); }
+.rail-btn[aria-current='page'] > svg { color: var(--accent); }
+.rail-btn:focus-visible { outline-offset: -2px; }
+.rail-label { font-size: 11px; line-height: 1.2; text-align: center; max-width: 73px; overflow-wrap: anywhere; hyphens: auto; }
+.rail-btn[aria-current='page'] .rail-label { font-weight: 600; }
+.rail-sep { width: 40px; height: 1px; flex: none; background: var(--line); margin: 6px 0; }
+.rail-modes { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.rail-mode[aria-checked='true'] { color: var(--text); }
+.mode-dot { position: absolute; top: -3px; inset-inline-end: -5px; width: 9px; height: 9px; border-radius: 9999px; background: var(--ok); border: 2px solid var(--surface); }
+/* How a site went, on its logo (the logs, the connections). */
+.state-dot { position: absolute; bottom: -2px; inset-inline-end: -2px; width: 9px; height: 9px; border-radius: 9999px; border: 2px solid var(--surface); }
+@media (max-height: 700px) {
+  .rail-btn { min-height: 46px; padding: 4px 2px; gap: 2px; }
+  .rail-label { font-size: 10.5px; }
+}
+@media (max-height: 560px) { .rail-label { display: none; } .rail-btn { min-height: 40px; } }
+
+/* Segmented choice (a few tabs in a row). */
+.seg { display: flex; gap: 2px; padding: 3px; border-radius: 9px; background: var(--bg); border: 1px solid var(--line); }
+.seg > button { flex: 1 1 auto; min-width: 0; height: 28px; padding: 0 6px; border-radius: 6px; font-size: 12.5px; font-weight: 500; color: var(--text-dim);
+  display: flex; align-items: center; justify-content: center; transition: background-color 0.12s, color 0.12s; }
+.seg > button:hover { color: var(--text); }
+.seg > button[aria-selected='true'] { background: var(--surface-hover); color: var(--text); font-weight: 600; }
+
+/* The Protection screen, wide: the sites, then the map with the state over it. */
+#main.main-full { padding: 0; }
+.pp { display: flex; height: 100%; min-height: 520px; }
+.sites-panel { width: 300px; flex: none; min-height: 0; display: flex; flex-direction: column; gap: 12px; padding: 14px 10px;
+  border-inline-end: 1px solid var(--line); background: var(--surface); }
+.sites-panel > .seg { margin: 0 4px; }
+.sites-search { display: flex; align-items: center; gap: 8px; height: 36px; flex: none; padding: 0 10px; margin: 0 4px; border-radius: 8px;
+  background: var(--bg); border: 1px solid var(--line); color: var(--text-faint); }
+.sites-search:focus-within { border-color: var(--accent-line); }
+.sites-search input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--text); font: inherit; font-size: 13px; outline: none; }
+.auto-row { display: flex; align-items: center; gap: 12px; flex: none; padding: 10px; border-radius: 8px; background: var(--surface-hover); color: var(--text); }
+.auto-icon { width: 30px; height: 30px; flex: none; border-radius: 8px; background: var(--accent-solid); color: var(--on-accent); display: flex; align-items: center; justify-content: center; }
+.sites-head { display: flex; justify-content: space-between; gap: 8px; padding: 4px 10px 0; font-size: 12px; color: var(--text-faint); }
+.sites-list { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; }
+.site-row { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 8px; color: var(--text); }
+.site-row:hover { background: var(--surface-hover); }
+.site-badge { flex: none; width: 30px; height: 30px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--line);
+  color: var(--text-dim); font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+/* A site's own icon, in the text's colour (siteIcons.js). */
+.site-icon { width: 17px; height: 17px; background: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+
+.pp-main { position: relative; flex: 1; min-width: 0; overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 14px;
+  padding: 22px 20px 18px; background: var(--map-sea); }
+.pp-main::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 46%; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--map-sea) 78%, transparent) 0%, transparent 100%); }
+.pp[data-look='on'] .pp-main::before { background: linear-gradient(180deg, color-mix(in srgb, var(--ok) 13%, var(--map-sea)) 0%, transparent 100%); }
+.pp[data-look='warn'] .pp-main::before { background: linear-gradient(180deg, color-mix(in srgb, var(--warn) 12%, var(--map-sea)) 0%, transparent 100%); }
+.pp-map { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+.pp-head, .pp-notices, .pp-strip { position: relative; z-index: 2; }
+.pp-head { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; width: 100%; max-width: 560px; }
+.pp-place { margin: 0; font-size: 22px; font-weight: 650; letter-spacing: -0.01em; color: var(--text); display: flex; justify-content: center; max-width: 100%; }
+.pp-state { margin: 0; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 13.5px; font-weight: 600; }
+.pp-detail { max-width: 460px; }
+.pp-notices { width: 100%; max-width: 520px; display: flex; flex-direction: column; gap: 10px; }
+.pp-strip { margin-top: auto; width: 100%; display: flex; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); overflow: hidden; }
+.pp-cell { flex: 1 1 auto; min-width: min-content; padding: 12px 14px; display: flex; flex-direction: column; justify-content: center; gap: 4px; border-inline-end: 1px solid var(--line); }
+.pp-cell:last-child { border-inline-end: 0; }
+.pp-cell[data-tile='ip'] { min-width: 110px; }
+.pp-speed .pp-cell-v > span { white-space: nowrap; }
+.pp-cell-k { font-size: 12px; color: var(--text-faint); }
+.pp-cell-v { font-size: 13.5px; font-weight: 500; color: var(--text); }
+.pp-spark { width: 100%; height: 28px; display: block; }
+.spark-fill { fill: var(--accent); opacity: 0.12; }
+.spark-down { fill: none; stroke: var(--accent); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.spark-up { fill: none; stroke: var(--ok); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+@media (max-width: 1180px) { .pp-cell[data-tile='opened'], .pp-cell[data-tile='technique'] { display: none; } }
+
+.power-btn { min-height: 36px; border-radius: 8px; padding: 0 22px; font-size: 13.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; max-width: 100%; }
+.pm .power-btn { min-height: 46px; font-size: 15px; border-radius: 10px; margin-top: 0; }
+
+/* The Protection screen, narrow (and the phones): state on top, the map,
+   the place and the button at the bottom. */
+.pm { position: relative; min-height: 100%; display: flex; flex-direction: column; gap: 12px; padding: 12px 12px 14px; overflow: hidden; background: var(--map-sea); }
+.pm-map { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+.pm > :not(.pm-map) { position: relative; z-index: 1; width: 100%; max-width: 520px; margin-inline: auto; }
+.pm-top { overflow: hidden; }
+.pm-state { margin: 0; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px; font-size: 15px; font-weight: 600; text-align: center; }
+.pm-state[data-look='on'] { background: var(--ok-soft); }
+.pm-state[data-look='warn'], .pm-state[data-look='off'] { background: var(--warn-soft); }
+.pm-tiles { display: flex; gap: 8px; padding: 12px 8px; border-top: 1px solid var(--line); }
+/* The speeds under them, one on each side of the middle: a number that grows moves nothing else. */
+.pm-speed { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 0 8px 12px; font-size: 13px; font-weight: 500; color: var(--text); }
+.pm-speed > span { min-width: 0; display: flex; align-items: center; gap: 4px; }
+.pm-speed > span:first-child { justify-content: flex-end; }
+.pm-detail { padding: 10px 14px 12px; border-top: 1px solid var(--line); text-align: center; display: flex; flex-direction: column; gap: 6px; }
+.pp-detail [data-proxy-only], .pm-detail [data-proxy-only] { align-items: center; }
+.pm-notices { display: flex; flex-direction: column; gap: 10px; }
+.pm-card { margin-top: auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.chip-modes { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+/* Over the map: never see-through to the names under it. */
+.quick-chip[aria-checked='true'] { background: linear-gradient(var(--accent-soft), var(--accent-soft)), var(--bg); }
+.quick-chip[aria-checked='false'] { background: var(--surface); color: var(--text-dim); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.quick-chip:disabled { opacity: 0.7; }
+
+/* Flags: the picture, or the code in a box where the system has none. */
+.flag-emoji { line-height: 1; flex: none; font-family: 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Emoji', sans-serif; }
+.flag-code { flex: none; display: inline-flex; align-items: center; justify-content: center; padding: 0 4px; border-radius: 4px;
+  background: var(--surface-hover); border: 1px solid var(--line-strong); color: var(--text-dim); font-weight: 700; letter-spacing: 0.02em; }
+
+/* The map itself (WorldMap.js). */
+.wm { display: block; overflow: hidden; background: var(--map-sea); touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.wm > .wm-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+/* How many are open there now, after the country's name. */
+.on-count { display: inline-flex; align-items: center; gap: 5px; flex: none; margin-inline-start: 9px; padding: 3px 9px; border-radius: 9999px;
+  background: var(--ok-soft); color: var(--ok); font-size: 12px; font-weight: 650; letter-spacing: 0; line-height: 1.3; }
+.on-count::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.wm:active { cursor: grabbing; }
+.wm:focus { outline: none; }
+.wm:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+/* Behind the pages (the glass look): the land alone, faint and without borders
+   (Painter), so that no title or line of text over it is hard to read. */
+.wm-decor > .wm-cv { opacity: 0.45; }
+/* The user's own dot: a soft glow, the dot with a light edge, and a ring going
+   out from it that only the compositor moves (--r: its size, by the zoom). */
+.wm-me { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; --mark: var(--ok); }
+.wm-me[hidden] { display: none; }
+.wm-me > i { position: absolute; border-radius: 50%; }
+.wm-glow { inset: calc(var(--r) * -3.2); background: var(--mark); opacity: 0.18; }
+.wm-dot { inset: calc(var(--r) * -1.22); background: var(--mark); border: calc(var(--r) * 0.45) solid #fff; }
+.wm-pulse { inset: calc(var(--r) * -1.8); border: 1px solid var(--mark); opacity: 0; will-change: transform, opacity; animation: wm-pulse 2.6s ease-out infinite; }
+.wm[data-tone='warn'] .wm-me { --mark: var(--warn); }
+.wm[data-tone='off'] .wm-me { --mark: var(--text-faint); }
+.wm[data-tone='off'] .wm-pulse { display: none; }
+@keyframes wm-pulse { 0% { transform: scale(0.6); opacity: 0.7; } 100% { transform: scale(2.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .wm-pulse { animation: none; display: none; } }
+
+/* The Routes page. */
+.routes-page { gap: 16px; }
+.route-cards { display: flex; gap: 10px; align-items: stretch; flex-wrap: wrap; }
+.route-card { flex: 1 1 230px; min-width: 0; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.route-card[data-dim='1'] .route-icon { color: var(--text-faint); }
+.route-icon { width: 34px; height: 34px; flex: none; border-radius: 9px; background: var(--surface-2); border: 1px solid var(--line); color: var(--text);
+  display: flex; align-items: center; justify-content: center; }
+.route-row { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 13px; color: var(--text); }
+.route-arrow { align-self: center; color: var(--text-faint); display: flex; }
+[dir='rtl'] .route-arrow svg { transform: scaleX(-1); }
+@media (max-width: 1060px) { .route-arrow { display: none; } }
+.route-arrow[data-off='1'] { visibility: hidden; }
+.routes-table { overflow: hidden; }
+.routes-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.2fr) minmax(0, 0.7fr) 116px; gap: 12px; align-items: center;
+  padding: 9px 16px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--text); }
+.routes-grid > :nth-child(4) { justify-self: end; }
+.routes-grid-head { padding: 8px 16px; font-size: 12px; color: var(--text-faint); }
+@media (max-width: 620px) {
+  .routes-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr) auto; }
+  .routes-grid > :nth-child(3) { display: none; }
+  .routes-grid-head > :nth-child(4) { display: none; }
+  .routes-grid .site-badge { display: none; }
+}
+
+/* Settings on a wide window: its sections down the left side. */
+@media (min-width: 900px) {
+  .settings-page { display: grid; grid-template-columns: 210px minmax(0, 1fr); column-gap: 28px; align-items: start; }
+  .settings-page > .b-title { grid-column: 1 / -1; }
+  .settings-page > .b-tabs { grid-column: 1; flex-direction: column; align-items: stretch; gap: 2px; border-bottom: 0; position: sticky; top: 12px; overflow: visible; }
+  .settings-page > .b-tabs .b-tab { padding: 9px 12px; border-radius: 8px; white-space: normal; text-align: start; display: flex; align-items: center; gap: 10px; }
+  .settings-page > .b-tabs .b-tab:hover { background: var(--surface-hover); }
+  .settings-page > .b-tabs .b-tab[aria-selected='true'] { background: var(--surface-hover); }
+  .settings-page > .b-tabs .b-tab[aria-selected='true']::after { display: none; }
+  .settings-page > .b-tabs[data-stuck] { background: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .settings-page > [role='tabpanel'] { grid-column: 2; min-width: 0; max-width: 760px; }
+}
+.b-tab-icon { display: none; }
+@media (min-width: 900px) { .settings-page .b-tab-icon { display: inline-flex; color: var(--text-dim); } .settings-page .b-tab[aria-selected='true'] .b-tab-icon { color: var(--accent); } }
+
+@media (forced-colors: active) {
+  .rail-btn[aria-current='page'], .seg > button[aria-selected='true'] { outline: 2px solid Highlight; }
+}
+
+/* Right-to-left: a value reads in its own direction ("284 MB" stays as it is,
+   an Arabic duration stays right-to-left). */
+.pp-strip .num, .pm-tiles .num, .pm-speed .num, .site-row .num, .routes-grid .num { unicode-bidi: plaintext; }
+/* A short window: tighter, so the status and the button stay on screen. */
+@media (max-height: 600px) { .pm { gap: 8px; padding-top: 8px; } .pm-state { padding: 8px; } .pm-tiles { padding: 8px; } .pm-speed { padding-bottom: 8px; } .pm-card { padding: 12px; gap: 10px; } }
