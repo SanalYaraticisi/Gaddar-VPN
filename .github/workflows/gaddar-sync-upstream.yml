@@ -83,10 +83,12 @@ jobs:
           curl -fsSL "https://codeload.github.com/umutxyp/Shroudly/tar.gz/refs/tags/$TAG" \
             | tar -xz -C "$tmp" --strip-components=1
           # Everything comes from upstream except the Gaddar-only files.
+          # Workflows are left as they are: the job's GITHUB_TOKEN cannot push
+          # workflow files (and a new upstream workflow would fail the push).
           rsync -a --delete \
             --exclude='/.git/' --exclude='/branding/' \
             --exclude='/scripts/gaddar-rebrand.py' \
-            --exclude='/.github/workflows/gaddar-sync-upstream.yml' \
+            --exclude='/.github/workflows/' \
             --exclude='/.gaddar-upstream' \
             --exclude='/docs/' \
             "$tmp"/ ./

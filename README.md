@@ -52,7 +52,7 @@ Aşağıdaki bağlantılar her zaman **en son sürüme** gider. Tüm dosyaları 
 
 #### 🪟 Windows 10 / 11
 
-[**Windows x64 (önerilen)**](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.26-Windows-x64-Setup.exe) · [ARM64](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.26-Windows-arm64-Setup.exe) · [32-bit](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.26-Windows-ia32-Setup.exe) · [Windows 7 / 8 / 8.1](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.26-Windows7-8-Setup.exe)
+[**Windows x64 (önerilen)**](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.27-Windows-x64-Setup.exe) · [ARM64](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.27-Windows-arm64-Setup.exe) · [32-bit](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.27-Windows-ia32-Setup.exe) · [Windows 7 / 8 / 8.1](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.27-Windows7-8-Setup.exe)
 
 1. İndirdiğin `Setup.exe` dosyasına çift tıkla.
 2. “Windows bilgisayarınızı korudu” uyarısı çıkarsa **Ek bilgi → Yine de çalıştır** de.
@@ -62,7 +62,7 @@ Aşağıdaki bağlantılar her zaman **en son sürüme** gider. Tüm dosyaları 
 
 #### 🤖 Android 8 ve üzeri
 
-[**Evrensel APK (önerilen)**](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.26-Android.apk) · [ARM64 (daha küçük)](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.26-Android-arm64.apk) · [Lite (Tor'suz, en küçük)](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.26-Android-lite.apk)
+[**Evrensel APK (önerilen)**](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.27-Android.apk) · [ARM64 (daha küçük)](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.27-Android-arm64.apk) · [Lite (Tor'suz, en küçük)](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.27-Android-lite.apk)
 
 1. APK'yı indir; bildirimden ya da **İndirilenler**'den aç.
 2. “Bilinmeyen kaynaklara izin ver” derse **Ayarlar → İzin ver**'e dokun.
@@ -73,7 +73,7 @@ Aşağıdaki bağlantılar her zaman **en son sürüme** gider. Tüm dosyaları 
 
 #### 🐧 Linux
 
-[**AppImage x86_64 (önerilen)**](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.26-Linux-x86_64.AppImage) · [.deb](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.26-Linux-amd64.deb) · [.rpm](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.26-Linux-x86_64.rpm) · [.pacman](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.26-Linux-x64.pacman) · [ARM64 AppImage](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.26-Linux-arm64.AppImage) · [ARM64 .deb](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.26-Linux-arm64.deb)
+[**AppImage x86_64 (önerilen)**](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.27-Linux-x86_64.AppImage) · [.deb](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.27-Linux-amd64.deb) · [.rpm](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.27-Linux-x86_64.rpm) · [.pacman](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.27-Linux-x64.pacman) · [ARM64 AppImage](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.27-Linux-arm64.AppImage) · [ARM64 .deb](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.27-Linux-arm64.deb)
 
 AppImage ile çalıştırma:
 
@@ -97,8 +97,8 @@ sudo pacman -U ./Gaddar-*-Linux-x64.pacman
 ```
 
 - **Ubuntu 22.04+, Debian 12+, Fedora 36+:** ana paketler.
-- **Ubuntu 20.04, Debian 11, RHEL 8/9:** [Compat AppImage](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.26-Linux-Compat-x86_64.AppImage) · [Compat .deb](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.26-Linux-Compat-amd64.deb) · [Compat .rpm](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.26-Linux-Compat-x86_64.rpm) · [Compat .pacman](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.26-Linux-Compat-x64.pacman)
-- **CentOS 7, Debian 9, Ubuntu 16.04:** [OldLinux AppImage](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.26-OldLinux-x86_64.AppImage) · [OldLinux .deb](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.26-OldLinux-amd64.deb) · [OldLinux .rpm](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.26-OldLinux-x86_64.rpm)
+- **Ubuntu 20.04, Debian 11, RHEL 8/9:** [Compat AppImage](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.27-Linux-Compat-x86_64.AppImage) · [Compat .deb](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.27-Linux-Compat-amd64.deb) · [Compat .rpm](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.27-Linux-Compat-x86_64.rpm) · [Compat .pacman](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.27-Linux-Compat-x64.pacman)
+- **CentOS 7, Debian 9, Ubuntu 16.04:** [OldLinux AppImage](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.27-OldLinux-x86_64.AppImage) · [OldLinux .deb](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.27-OldLinux-amd64.deb) · [OldLinux .rpm](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.27-OldLinux-x86_64.rpm)
 
 AppImage açılmazsa `--appimage-extract-and-run` bayrağını ekle veya Compat sürümünü dene.
 
@@ -108,7 +108,7 @@ Uygulama açılınca **Korumayı başlat**'a bas. Masaüstü menüsüne eklemek 
 
 #### 🍎 macOS
 
-[**Apple Silicon (M1–M4) DMG (önerilen)**](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.26-macOS-arm64.dmg) · [Intel Mac DMG](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.26-macOS-x64.dmg) · [Apple Silicon ZIP](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.26-macOS-arm64.zip) · [Intel ZIP](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.26-macOS-x64.zip)
+[**Apple Silicon (M1–M4) DMG (önerilen)**](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.27-macOS-arm64.dmg) · [Intel Mac DMG](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.27-macOS-x64.dmg) · [Apple Silicon ZIP](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.27-macOS-arm64.zip) · [Intel ZIP](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.27-macOS-x64.zip)
 
 1. Mac'ine uygun DMG dosyasını indir ve aç.
 2. **Gaddar** uygulamasını `Uygulamalar` klasörüne sürükle.
@@ -119,7 +119,7 @@ Uygulama açılınca **Korumayı başlat**'a bas. Masaüstü menüsüne eklemek 
 
 #### 📱 iPhone ve iPad (iOS 16+)
 
-[**iOS IPA indir**](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.26-iOS.ipa)
+[**iOS IPA indir**](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.27-iOS.ipa)
 
 1. IPA dosyasını indir.
 2. Kurmak için **TrollStore**'u ya da **Sideloadly / AltStore** gibi bir imzalama aracını kullan.
@@ -215,7 +215,7 @@ Links below always point to the **latest release**. To see every file, open the 
 
 #### 🪟 Windows 10 / 11
 
-[**Windows x64 (recommended)**](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.26-Windows-x64-Setup.exe) · [ARM64](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.26-Windows-arm64-Setup.exe) · [32-bit](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.26-Windows-ia32-Setup.exe) · [Windows 7 / 8 / 8.1](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.26-Windows7-8-Setup.exe)
+[**Windows x64 (recommended)**](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.27-Windows-x64-Setup.exe) · [ARM64](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.27-Windows-arm64-Setup.exe) · [32-bit](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.27-Windows-ia32-Setup.exe) · [Windows 7 / 8 / 8.1](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.27-Windows7-8-Setup.exe)
 
 1. Double-click the `Setup.exe` you downloaded.
 2. If “Windows protected your PC” appears, click **More info → Run anyway**.
@@ -225,7 +225,7 @@ Links below always point to the **latest release**. To see every file, open the 
 
 #### 🤖 Android 8 and later
 
-[**Universal APK (recommended)**](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.26-Android.apk) · [ARM64 (smaller)](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.26-Android-arm64.apk) · [Lite (no Tor, smallest)](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.26-Android-lite.apk)
+[**Universal APK (recommended)**](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.27-Android.apk) · [ARM64 (smaller)](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.27-Android-arm64.apk) · [Lite (no Tor, smallest)](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.27-Android-lite.apk)
 
 1. Download the APK and open it from the notification or **Downloads**.
 2. If Android asks, tap **Settings → Allow** to permit installs from unknown sources.
@@ -236,7 +236,7 @@ Links below always point to the **latest release**. To see every file, open the 
 
 #### 🐧 Linux
 
-[**AppImage x86_64 (recommended)**](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.26-Linux-x86_64.AppImage) · [.deb](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.26-Linux-amd64.deb) · [.rpm](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.26-Linux-x86_64.rpm) · [.pacman](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.26-Linux-x64.pacman) · [ARM64 AppImage](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.26-Linux-arm64.AppImage) · [ARM64 .deb](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.26-Linux-arm64.deb)
+[**AppImage x86_64 (recommended)**](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.27-Linux-x86_64.AppImage) · [.deb](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.27-Linux-amd64.deb) · [.rpm](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.27-Linux-x86_64.rpm) · [.pacman](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.27-Linux-x64.pacman) · [ARM64 AppImage](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.27-Linux-arm64.AppImage) · [ARM64 .deb](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.27-Linux-arm64.deb)
 
 Run the AppImage:
 
@@ -260,8 +260,8 @@ sudo pacman -U ./Gaddar-*-Linux-x64.pacman
 ```
 
 - **Ubuntu 22.04+, Debian 12+, Fedora 36+:** main packages.
-- **Ubuntu 20.04, Debian 11, RHEL 8/9:** [Compat AppImage](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.26-Linux-Compat-x86_64.AppImage) · [Compat .deb](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.26-Linux-Compat-amd64.deb) · [Compat .rpm](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.26-Linux-Compat-x86_64.rpm) · [Compat .pacman](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.26-Linux-Compat-x64.pacman)
-- **CentOS 7, Debian 9, Ubuntu 16.04:** [OldLinux AppImage](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.26-OldLinux-x86_64.AppImage) · [OldLinux .deb](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.26-OldLinux-amd64.deb) · [OldLinux .rpm](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.26-OldLinux-x86_64.rpm)
+- **Ubuntu 20.04, Debian 11, RHEL 8/9:** [Compat AppImage](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.27-Linux-Compat-x86_64.AppImage) · [Compat .deb](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.27-Linux-Compat-amd64.deb) · [Compat .rpm](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.27-Linux-Compat-x86_64.rpm) · [Compat .pacman](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.27-Linux-Compat-x64.pacman)
+- **CentOS 7, Debian 9, Ubuntu 16.04:** [OldLinux AppImage](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.27-OldLinux-x86_64.AppImage) · [OldLinux .deb](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.27-OldLinux-amd64.deb) · [OldLinux .rpm](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.27-OldLinux-x86_64.rpm)
 
 If the AppImage does not open, add `--appimage-extract-and-run` or try the Compat build.
 
@@ -271,7 +271,7 @@ When the app opens, press **Start protection**. To pin it to your desktop menu, 
 
 #### 🍎 macOS
 
-[**Apple Silicon (M1–M4) DMG (recommended)**](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.26-macOS-arm64.dmg) · [Intel Mac DMG](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.26-macOS-x64.dmg) · [Apple Silicon ZIP](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.26-macOS-arm64.zip) · [Intel ZIP](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.26-macOS-x64.zip)
+[**Apple Silicon (M1–M4) DMG (recommended)**](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.27-macOS-arm64.dmg) · [Intel Mac DMG](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.27-macOS-x64.dmg) · [Apple Silicon ZIP](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.27-macOS-arm64.zip) · [Intel ZIP](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.27-macOS-x64.zip)
 
 1. Download the DMG that matches your Mac and open it.
 2. Drag **Gaddar** into your `Applications` folder.
@@ -282,7 +282,7 @@ When the app opens, press **Start protection**. To pin it to your desktop menu, 
 
 #### 📱 iPhone and iPad (iOS 16+)
 
-[**Download iOS IPA**](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.26-iOS.ipa)
+[**Download iOS IPA**](https://github.com/SanalYaraticisi/Gaddar-VPN/releases/latest/download/Gaddar-2.7.27-iOS.ipa)
 
 1. Download the IPA file.
 2. Install it with **TrollStore**, or sign it using a tool such as **Sideloadly / AltStore**.

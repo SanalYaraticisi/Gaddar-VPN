@@ -60,6 +60,7 @@ const TorApps = require('./tor-apps');
 const Logos = require('./logos');
 const BrowserCheck = require('./browser-check');
 const SiteList = require('./site-list');
+const { SiteWhy } = require('./site-why');
 const Updater = require('./updater');
 const { UpdateLock } = require('./update-lock');
 const UserBusy = require('./user-busy');
@@ -238,6 +239,7 @@ const flatpakEnv = FlatpakEnv.availableSync() ? new FlatpakEnv({ stateFile: flat
  * works: the session's environment (macOS, Windows) or Flatpak (Linux). */
 const appModeSupported = () => AppEnv.supported() || !!flatpakEnv;
 let siteList = null;
+let siteWhy = null;
 // "Share my connection" (share.js).
 let share = null;
 let snowflake = null;
@@ -707,6 +709,7 @@ let torToldAt = 0;
  * Settings → the Tor toggle changes it. */
 const TOR_ASK_MS = 30 * 60 * 1000;
 let torAsk = null;
+let torAskRaw = '';   // the name the engine gave for it (site-why.js)
 let torAskedAt = 0;
 function askTor(host) {
   const h = String(host || '').toLowerCase();
@@ -715,6 +718,7 @@ function askTor(host) {
   // (askLabel; a program the engine's connection was traced to counts too).
   torAsk = askLabel(had, h, (x) => { const s = serviceOf(x); return s ? s.name : TorApps.appOfName(x) || rawWatch.hostApp.get(x) || null; });
   const better = !!had && torAsk !== had;
+  if (!had || better) torAskRaw = h;
   if (!had) addLog('info', `The last way out: ${torAsk.host && torAsk.host !== h && h ? `${torAsk.host} (${h})` : torAsk.host || 'a site'} needs Tor; asking before it starts`);
   else if (better) addLog('info', `The last way out: the question now names ${torAsk.host}${h && h !== torAsk.host.toLowerCase() ? ` (${h})` : ''}`);
   const now = Date.now();
@@ -1118,7 +1122,22 @@ function scheduleSiteListCheck(delayMs) {
     toWindow('sitelist:changed', siteList.info());
   }, delayMs);
 }
-setInterval(() => { if (engine && engine.isActive()) scheduleSiteListCheck(0); }, 60 * 60 * 1000).unref();
+setInterval(() => { if (engine && engine.isActive()) { scheduleSiteListCheck(0); scheduleSiteWhy(0); } }, 60 * 60 * 1000).unref();
+
+/* Why a site stays shut (site-why.js): looked up here, in a file about every
+ * country that is fetched whole. Asked by the window for the site it shows. */
+let siteWhyTimer = null;
+function scheduleSiteWhy(delayMs) {
+  clearTimeout(siteWhyTimer);
+  siteWhyTimer = setTimeout(() => { if (siteWhy && engine && engine.isActive() && siteWhy.due()) siteWhy.refresh(); }, delayMs);
+}
+ipcMain.handle('site:why', (e, host) => {
+  if (!siteWhy || !engine || !engine.isActive() || typeof host !== 'string' || host.length > 253) return null;
+  // A service by its name (Discord), or what the Tor question is about.
+  const family = Object.keys(SERVICE_NAME).find((k) => SERVICE_NAME[k] === host);
+  const asked = torAsk && torAsk.host === host ? torAskRaw : '';
+  return siteWhy.ask(family && Families.FAMILIES[family] ? Families.FAMILIES[family][0] : asked || host).catch(() => null);
+});
 
 /* Gaddar's own requests (the live count, update checks) go through the
  * engine while protection is on, as they always have, but by a fixed SOCKS
@@ -1149,7 +1168,7 @@ function broadcastStatus(active) {
   // The live count goes through the engine or not at all: it ends with an
   // engine that ended by itself (an antivirus, a crash) too.
   syncPresence();
-  if (active) scheduleSiteListCheck(20000);
+  if (active) { scheduleSiteListCheck(20000); scheduleSiteWhy(3 * 60 * 1000); }
   rebuildTrayMenu(active);
   toWindow('dpi:status-changed', active);
 }
@@ -1814,6 +1833,11 @@ app.whenReady().then(async () => {
     }, { quiet: true }),
   };
   watchdogOpts = watchdog;
+  siteWhy = new SiteWhy({
+    // The end-to-end tests reach no one outside.
+    getSocksPort: () => (engine && engine.isActive() && process.env.GADDAR_E2E !== '1' ? engine.port : null),
+    onNet: () => { try { toWindow('notice', currentNotice()); } catch {} },
+  });
   siteList = new SiteList({
     cacheFile: path.join(app.getPath('userData'), 'site-list.json'),
     log: addLog,
@@ -3488,18 +3512,29 @@ ipcMain.handle('auto:notices', () => (autoLatest && !autoLatest.dismissed ? [aut
 ipcMain.on('auto:dismiss', (e, at) => { if (autoLatest && autoLatest.at <= at) autoLatest.dismissed = true; });
 
 /* A browser that goes around Gaddar (browser-check.js): its own proxy or
- * VPN setting, an extension, a policy. Looked at every minute while every
- * site goes through Gaddar; a browser seen going around twice in a row is
- * named once a session. Firefox's own "no proxy" choice is put back while
- * Firefox is closed, once per profile; its profiles are read only when they
- * can have changed (browser-check.js firefoxLookout). */
+ * VPN setting, an extension, a policy. Looked at every minute; a browser seen
+ * going around twice in a row is named once a session. Firefox's own "no
+ * proxy" choice is put back while Firefox is closed, once per profile; its
+ * profiles are read only when they can have changed (browser-check.js
+ * firefoxLookout).
+ *
+ * With "listed sites only" most of a browser's connections go directly, as
+ * asked, so that alone says nothing about it. Firefox's own setting still
+ * does: with "no proxy" chosen the listed sites never reach Gaddar either,
+ * and this mode used to be left out (a Linux report: YouTube's page opened,
+ * no video did, and not one of its names had come to Gaddar).
+ *
+ * browserLook: what the last look saw, for a report: counts, never which
+ * browsers this computer has (the report's own text does not say so). */
 const browserAroundSeen = new Map();
 const browserTold = new Set();
+let browserLook = null;
 const firefoxDue = BrowserCheck.firefoxLookout();
 let browserBusy = false;
 async function watchBrowsers() {
   if (browserBusy) return;
-  if (!engine || !engine.isActive() || store.get('routeMode') === 'listed' || proxyOnly()) { firefoxDue.reset(); return; }
+  if (!engine || !engine.isActive() || proxyOnly()) { firefoxDue.reset(); browserLook = null; return; }
+  const listed = store.get('routeMode') === 'listed';
   // Browsers that cannot follow Gaddar's proxy here (the administrator's
   // setting for all users): not theirs to change, and the window says so.
   if (engine.proxyStatus && engine.proxyStatus.code === 'machine_policy') { browserAroundSeen.clear(); return; }
@@ -3518,16 +3553,23 @@ async function watchBrowsers() {
         autoTell('autoFirefoxFixed');
       }
     }
-    if (!list.length) { browserAroundSeen.clear(); return; }
+    if (!list.length) { browserAroundSeen.clear(); browserLook = []; return; }
     const ports = [engine.port, engine.proxy && engine.proxy.pacPort].filter(Boolean);
     const rows = await ProcNet.connections(list.flatMap((b) => b.pids));
     for (const b of [...browserAroundSeen.keys()]) if (!list.some((x) => x.id === b)) browserAroundSeen.delete(b);
+    browserLook = list.map((b) => BrowserCheck.ways(rows.filter((r) => b.pids.includes(r.pid)), ports));
     for (const b of list) {
       const seen = BrowserCheck.goesAround(rows.filter((r) => b.pids.includes(r.pid)), ports) ? (browserAroundSeen.get(b.id) || 0) + 1 : 0;
       browserAroundSeen.set(b.id, seen);
       if (seen < 2 || browserTold.has(b.id)) continue;
+      if (listed) {
+        // Firefox's profiles read once a session here, whatever they say.
+        if (b.id !== 'firefox' || browserTold.has('firefox, listed')) continue;
+        browserTold.add('firefox, listed');
+        if (!ffOff()) continue;
+      }
       browserTold.add(b.id);
-      if (b.id === 'firefox' && ffOff()) {
+      if (b.id === 'firefox' && (listed || ffOff())) {
         addLog('warning', 'Firefox is set not to use the system proxy, so it does not go through Gaddar. Close Firefox and Gaddar will set it back.');
         autoTell('autoFirefoxClose');
       } else {
@@ -3624,6 +3666,8 @@ async function watchDiscord() {
       const pids = await DiscordApp.pids(v);
       if (!pids.length || Date.now() - (discordRestarted.get(v.id) || 0) < DISCORD_RESTART_EVERY_MS) continue;
       if (await ProcNet.connectsTo(pids, ports)) continue;
+      // Phoenix takes up the proxy while it runs, in its own time.
+      if (DiscordApp.leftAlone(v, since)) { still = true; continue; }
       // Sent elsewhere by another tool, to a proxy that is gone: a restart
       // would only come back to the same place.
       const dead = await discordDeadProxy(v, pids, ports);
@@ -3634,7 +3678,7 @@ async function watchDiscord() {
       if (await userBusy.fullScreen()) { still = true; continue; }
       discordRestarted.set(v.id, Date.now());
       if (await DiscordApp.restart(v)) {
-        addLog('success', `Autopilot: ${v.app} did not get through Gaddar; restarted it`);
+        addLog('success', `Autopilot: ${v.app}${DiscordApp.client(v) === 'phoenix' ? ' (Phoenix)' : ''} did not get through Gaddar; restarted it`);
         autoTell('autoDiscordRestarted');
         engine.checkProxySoon();
       } else still = true;
@@ -4670,6 +4714,9 @@ async function reportApps() {
       if (pids.length && ports.length) row.reachesGaddar = await ProcNet.connectsTo(pids, ports).catch(() => null);
       // Discord's own last words (a build stuck on "Starting" says why there).
       try { row.updaterThroughGaddar = DiscordApp.hasOurs(v); } catch {}
+      // Which of its two clients: the one before, or Phoenix.
+      const which = DiscordApp.client(v);
+      if (which) row.client = which;
       const log = DiscordApp.logTail(v);
       if (log) row.log = log;
       out[v.app || v.id] = row;
@@ -4730,6 +4777,9 @@ function reportSituation() {
       blocked: Object.fromEntries([...autopilot.blocked].map(([id, b]) => [id, `${b.how} (${b.host})`])),
       clear: [...autopilot.clear.keys()],
     } : null)),
+    // The open browsers, and how many of their connections to the web came to
+    // Gaddar and how many went around it at the last look (watchBrowsers).
+    browsers: browserLook,
     // The engine's own advice: other VPNs or proxies, a cut, DNS down.
     advice: safe(() => ({ conflicts: (a.conflicts || []).map((c) => (c && (c.name || c.kind)) || String(c)).slice(0, 10), cut: a.cut ? String(a.cut.kind || 'yes') : null, dnsDown: !!a.dnsDown, security: a.security ? String(a.security.part || 'yes') : null })),
     settings,
@@ -4738,14 +4788,19 @@ function reportSituation() {
 }
 ipcMain.handle('report:offered', () => reportOffered());
 
+/* This country's internet is being cut (site-why.js) and the last way out is
+ * turned off: said once for each such trouble, while Tor can still be had. */
+function netNotice() {
+  const n = engine && engine.isActive() && siteWhy && torOffHere() ? siteWhy.net() : null;
+  return n && tr().whyNet ? { id: n.id, text: tr().whyNet, link: null } : null;
+}
 /* The remote settings' notice (remote-config.js): shown in the window until
  * closed; a closed id never comes back (the last 50 kept). */
 function currentNotice() {
   const lang = i18n.resolveLanguage(store.get('language'), systemLanguages());
-  const n = require('./remote-config').notice(remoteSettings(), lang);
-  if (!n) return null;
   const closed = store.get('noticeClosed');
-  return Array.isArray(closed) && closed.includes(n.id) ? null : n;
+  const open = (n) => (n && !(Array.isArray(closed) && closed.includes(n.id)) ? n : null);
+  return open(require('./remote-config').notice(remoteSettings(), lang)) || open(netNotice());
 }
 ipcMain.handle('notice:get', () => currentNotice());
 ipcMain.handle('notice:close', (e, id) => {
