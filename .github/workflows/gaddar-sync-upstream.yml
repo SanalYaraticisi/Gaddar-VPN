@@ -1,14 +1,15 @@
 name: Sync upstream
 
-# Once a day: take the newest upstream Shroudly tag, overlay Gaddar VPN's
+# Twice an hour: take the newest upstream Shroudly tag, overlay Gaddar VPN's
 # branding and rebrand script, rebuild the tree with scripts/gaddar-rebrand.py,
 # check it, commit to main and start Build & Release for the new version.
+# When there is no new tag this is a quick no-op.
 # A tag pushed with GITHUB_TOKEN does not start a workflow, so the release is
 # started with workflow_dispatch (which does).
 
 on:
   schedule:
-    - cron: '23 3 * * *'
+    - cron: '7,37 * * * *'
   workflow_dispatch:
     inputs:
       force:
