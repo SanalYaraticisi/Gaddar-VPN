@@ -101,7 +101,10 @@ fi
 
 # 3. The last Electron release, as installed, swapped for it.
 mkdir -p "$T/Applications" "$T/dl"
-curl -fsSL --retry 3 -o "$T/dl/old.zip" "https://github.com/SanalYaraticisi/Gaddar-VPN/releases/download/v$OLD/Gaddar-$OLD-macOS-$ARCH.zip"
+if ! curl -fsSL --retry 3 -o "$T/dl/old.zip" "https://github.com/SanalYaraticisi/Gaddar-VPN/releases/download/v$OLD/Gaddar-$OLD-macOS-$ARCH.zip"; then
+  echo "SKIP: previous Electron release v$OLD is not published in this repository; the swap test needs it."
+  exit 0
+fi
 ditto -x -k "$T/dl/old.zip" "$T/Applications"
 APP="$T/Applications/Gaddar.app"
 [ -e "$APP/Contents/Frameworks/Electron Framework.framework" ] || fail "$OLD is not the Electron build"

@@ -1033,6 +1033,49 @@ def rename_paths():
     return renamed
 
 
+def keep_old_release_skips():
+    """Gaddar's repository has no v2.6.95 (the last Electron upstream release)
+    to install as the old app, so the Windows/macOS update tests skip with an
+    explicit message when that release is not published, instead of failing
+    every build. Re-applied after each upstream sync."""
+    mac = "scripts/ci-mac-update-test.sh"
+    if os.path.exists(mac):
+        s = open(mac, encoding="utf-8").read()
+        if "SKIP: previous Electron release" not in s:
+            pat = re.compile(r'^curl -fsSL --retry 3 -o "\$T/dl/old\.zip" "([^"]+)";?\n', re.M)
+            m = pat.search(s)
+            if m:
+                line = m.group(0).rstrip("\n").rstrip(";")
+                block = ("if ! " + line + "; then\n"
+                         "  echo \"SKIP: previous Electron release v$OLD is not published in this repository; the swap test needs it.\"\n"
+                         "  exit 0\n"
+                         "fi\n")
+                s = s[:m.start()] + block + s[m.end():]
+                open(mac, "w", encoding="utf-8").write(s)
+    win = "scripts/ci-windows-update-test.js"
+    if os.path.exists(win):
+        s = open(win, encoding="utf-8").read()
+        if "SKIP: previous Electron release" not in s:
+            pat = re.compile(r'^  await download\((`[^`]*releases/download/v\$\{OLD\}/[^`]*`), oldSetup\);\n', re.M)
+            m = pat.search(s)
+            if m:
+                url_expr = m.group(1)
+                block = (
+                    f"  const oldUrl = {url_expr};\n"
+                    "  try {\n"
+                    "    await download(oldUrl, oldSetup);\n"
+                    "  } catch (e) {\n"
+                    "    if (/HTTP 404/.test(e.message)) {\n"
+                    "      console.log(`SKIP: previous Electron release v${OLD} is not published in this repository; the Tauri update test needs it.`);\n"
+                    "      fs.rmSync(tmp, { recursive: true, force: true });\n"
+                    "      return;\n"
+                    "    }\n"
+                    "    throw e;\n"
+                    "  }\n")
+                s = s[:m.start()] + block + s[m.end():]
+                open(win, "w", encoding="utf-8").write(s)
+
+
 def run(cmd):
     r = subprocess.run(cmd, cwd=ROOT, shell=isinstance(cmd, str))
     if r.returncode != 0:
@@ -1060,6 +1103,8 @@ def main():
     # 3. Package directories and branded file names.
     moved = move_package_dirs()
     renamed = rename_paths()
+    # 3b. Update tests that need an old upstream release (not published here).
+    keep_old_release_skips()
     # 4. Generated files.
     gens = [
         ["node", "scripts/gen-brands.js"],

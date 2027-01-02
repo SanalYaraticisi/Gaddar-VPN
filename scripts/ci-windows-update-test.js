@@ -62,7 +62,17 @@ function uninstallEntries() {
   // The old one, as users have it.
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'gaddar-old-'));
   const oldSetup = path.join(tmp, `Gaddar-${OLD}-Windows-${arch}-Setup.exe`);
-  await download(`https://github.com/SanalYaraticisi/Gaddar-VPN/releases/download/v${OLD}/Gaddar-${OLD}-Windows-${arch}-Setup.exe`, oldSetup);
+  const oldUrl = `https://github.com/SanalYaraticisi/Gaddar-VPN/releases/download/v${OLD}/Gaddar-${OLD}-Windows-${arch}-Setup.exe`;
+  try {
+    await download(oldUrl, oldSetup);
+  } catch (e) {
+    if (/HTTP 404/.test(e.message)) {
+      console.log(`SKIP: previous Electron release v${OLD} is not published in this repository; the Tauri update test needs it.`);
+      fs.rmSync(tmp, { recursive: true, force: true });
+      return;
+    }
+    throw e;
+  }
   ok(`downloaded ${path.basename(oldSetup)} (${(fs.statSync(oldSetup).size / 1048576).toFixed(1)} MB)`);
   if (spawnSync(oldSetup, ['/S'], { stdio: 'inherit' }).status !== 0) fail('the old installer failed');
   const dir = path.join(process.env.LOCALAPPDATA, 'Programs', 'Gaddar');
